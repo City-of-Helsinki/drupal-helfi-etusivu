@@ -53,7 +53,7 @@ display:
       pager:
         options:
           tags:
-            next: Weiter
+            next: Nächste
             previous: Vorherige
             first: Anfang
             last: Ende
