@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "98329e33633d47adadcf88c4c5b6c437",
+    "content-hash": "dc74e673a0028456b116c2c1d4d28713",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -5071,16 +5071,16 @@
         },
         {
             "name": "drupal/helfi_platform_config",
-            "version": "5.6.5",
+            "version": "dev-UHF-13927",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config.git",
-                "reference": "d4e5c6d660b9ecf38645432d946a480a88f7c27b"
+                "reference": "2b8101aa2f7b7f7552b8f4f5f60b4a73d30fc469"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-helfi-platform-config/zipball/d4e5c6d660b9ecf38645432d946a480a88f7c27b",
-                "reference": "d4e5c6d660b9ecf38645432d946a480a88f7c27b",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-helfi-platform-config/zipball/2b8101aa2f7b7f7552b8f4f5f60b4a73d30fc469",
+                "reference": "2b8101aa2f7b7f7552b8f4f5f60b4a73d30fc469",
                 "shasum": ""
             },
             "require": {
@@ -5180,9 +5180,6 @@
                     "drupal/diff": {
                         "Revision overview form problem (https://www.drupal.org/i/3390329)": "./public/modules/contrib/helfi_platform_config/patches/2882334.patch"
                     },
-                    "drupal/csp": {
-                        "[#UHF-11973] Allow installing csp in an install hook": "./public/modules/contrib/helfi_platform_config/patches/csp-uhf-11973.patch"
-                    },
                     "drupal/csp_log": {
                         "Route csp_log.settings does not exist upon installation (https://www.drupal.org/i/3557108)": "./public/modules/contrib/helfi_platform_config/patches/csp-log-3557108.patch"
                     },
@@ -5221,11 +5218,10 @@
             ],
             "description": "HELfi platform config",
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/tree/5.6.5",
+                "source": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/tree/UHF-13927",
                 "issues": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/issues"
             },
-            "time": "2026-11-26T08:31:54+00:00",
-            "published-time": "2026-11-26T08:32:43+00:00"
+            "time": "2026-11-27T10:03:14+00:00"
         },
         {
             "name": "drupal/helfi_proxy",
