@@ -719,12 +719,6 @@ parameters:
 			path: public/modules/custom/helfi_etusivu/tests/src/Kernel/EventSubscriber/ElasticsearchEventSubscriberTest.php
 
 		-
-			message: '#^Call to an undefined method Drupal\\helfi_api_base\\ServiceMap\\ServiceMap\|PHPUnit\\Framework\\MockObject\\MockObject\:\:expects\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: public/modules/custom/helfi_etusivu/tests/src/Kernel/HelsinkiNearYou/Controller/ResultsControllerTest.php
-
-		-
 			message: '#^Method Drupal\\Tests\\helfi_etusivu\\Kernel\\HelsinkiNearYou\\Controller\\ResultsControllerTest\:\:testBuildServiceGroups\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
