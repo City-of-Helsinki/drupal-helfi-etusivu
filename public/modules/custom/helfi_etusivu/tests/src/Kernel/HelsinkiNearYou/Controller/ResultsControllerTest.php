@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\helfi_etusivu\Kernel\HelsinkiNearYou\Controller;
 
-use Drupal\Component\Utility\Xss;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManager;
 use Drupal\Core\Language\LanguageManagerInterface;
@@ -18,25 +17,26 @@ use Drupal\helfi_api_base\ServiceMap\DTO\StreetName;
 use Drupal\helfi_etusivu\HelsinkiNearYou\RoadworkData\RoadworkDataServiceInterface;
 use Drupal\helfi_api_base\ServiceMap\ServiceMap;
 use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
-use Drupal\KernelTests\KernelTestBase;
+use Drupal\Tests\helfi_api_base\Kernel\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\MockObject\MockObject;
+use Psr\Log\NullLogger;
 use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Kernel test for HelsinkiNearYouController.
- *
- * @group helfi_etusivu
  */
+#[Group('helfi_etusivu')]
+#[RunTestsInSeparateProcesses]
 class ResultsControllerTest extends KernelTestBase {
 
   /**
    * {@inheritdoc}
    */
   protected static $modules = [
-    'helfi_api_base',
-    'diff',
     'external_entities',
     'helfi_etusivu',
     'system',
@@ -74,6 +74,7 @@ class ResultsControllerTest extends KernelTestBase {
       $this->roadworkDataService,
       $this->container->get(LanguageManagerInterface::class),
       $this->container->get(EnvironmentResolverInterface::class),
+      new NullLogger(),
     );
 
     $mockEntityQuery = $this->createMock(Query::class);
@@ -130,11 +131,9 @@ class ResultsControllerTest extends KernelTestBase {
       'home_address' => $badAddress,
     ]);
     $this->serviceMap->expects(self::exactly(2))
-      ->method('getAddressData')
-      ->willReturnMap([
-        [Xss::filter(urldecode($badAddress)), NULL],
-        [
-          Xss::filter(urldecode($validAddress)),
+      ->method('search')
+      ->willReturnCallback(fn (string $address) => match ($address) {
+        $validAddress => [
           new Address(
             StreetName::createFromArray($addressTranslations),
             Location::createFromArray([
@@ -143,7 +142,8 @@ class ResultsControllerTest extends KernelTestBase {
             ]),
           ),
         ],
-      ]);
+        default => [],
+      });
     $badArgRedirect = $this->controller->content($request);
     $this->assertInstanceOf(RedirectResponse::class, $badArgRedirect);
 

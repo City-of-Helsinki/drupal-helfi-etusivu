@@ -8,15 +8,20 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
+use Drupal\Core\Utility\Error;
 use Drupal\external_entities\Entity\Query\External\Query;
 use Drupal\helfi_api_base\Environment\ActiveServiceTrait;
 use Drupal\helfi_api_base\Environment\EnvironmentResolverInterface;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Enum\InternalSearchLink;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Enum\ServiceMapLink;
 use Drupal\helfi_api_base\ServiceMap\DTO\Location;
+use Drupal\helfi_api_base\ServiceMap\ServiceMapException;
 use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
 use Drupal\helfi_paragraphs_news_list\Entity\ExternalEntity\Term;
 use Drupal\helfi_etusivu\HelsinkiNearYou\RoadworkData\RoadworkDataServiceInterface;
+use GuzzleHttp\Exception\ConnectException;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -33,6 +38,8 @@ final class ResultsController extends ControllerBase {
     private readonly RoadworkDataServiceInterface $roadworkDataService,
     LanguageManagerInterface $languageManager,
     protected readonly EnvironmentResolverInterface $environmentResolver,
+    #[Autowire(service: 'logger.channel.helfi_etusivu')]
+    private readonly LoggerInterface $logger,
   ) {
     $this->languageManager = $languageManager;
   }
@@ -52,7 +59,17 @@ final class ResultsController extends ControllerBase {
     if (!$address) {
       return $this->redirect('helfi_etusivu.helsinki_near_you');
     }
-    $address = $this->serviceMap->getAddressData(urldecode($address));
+    try {
+      $address = $this->serviceMap->search(urldecode($address))[0] ?? NULL;
+    }
+    catch (ServiceMapException $e) {
+      // Don't log the connection errors, like timeouts. The API is expected
+      // to be slow or unavailable at times.
+      if (!$e->getPrevious() instanceof ConnectException) {
+        Error::logException($this->logger, $e);
+      }
+      $address = NULL;
+    }
 
     // Store address data in request attributes for use by blocks.
     $request->attributes->set('helsinki_near_you_address', $address);

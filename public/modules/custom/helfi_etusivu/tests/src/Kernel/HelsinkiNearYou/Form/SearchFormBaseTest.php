@@ -5,34 +5,45 @@ declare(strict_types=1);
 namespace Drupal\Tests\helfi_etusivu\Kernel\HelsinkiNearYou\Form;
 
 use Drupal\Core\Form\FormState;
-use Drupal\helfi_api_base\ServiceMap\DTO\Address;
-use Drupal\helfi_api_base\ServiceMap\DTO\Location;
-use Drupal\helfi_api_base\ServiceMap\DTO\StreetName;
-use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
+use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\helfi_api_base\ServiceMap\ServiceMap;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Form\SearchFormBase;
-use Drupal\KernelTests\KernelTestBase;
+use Drupal\Tests\helfi_api_base\Kernel\KernelTestBase;
+use Drupal\Tests\helfi_api_base\Traits\ApiTestTrait;
+use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * Kernel tests for SearchFormBase.
- *
- * @group helfi_etusivu
  */
+#[Group('helfi_etusivu')]
+#[RunTestsInSeparateProcesses]
 class SearchFormBaseTest extends KernelTestBase {
+
+  use ApiTestTrait;
 
   /**
    * {@inheritdoc}
    */
   protected static $modules = [
     'system',
-    'helfi_api_base',
-    'diff',
     'helfi_etusivu',
   ];
 
   /**
    * Creates a concrete instance of the abstract SearchFormBase.
+   *
+   * @param \Psr\Http\Message\ResponseInterface[]|\GuzzleHttp\Exception\GuzzleException[] $responses
+   *   The mocked Servicemap responses.
    */
-  private function createForm(ServiceMapInterface $serviceMap): SearchFormBase {
+  private function createForm(array $responses = []): SearchFormBase {
+    $serviceMap = new ServiceMap(
+      $this->createMockHttpClient($responses),
+      $this->container->get(LanguageManagerInterface::class),
+    );
+
     return new class($serviceMap) extends SearchFormBase {
 
       /**
@@ -56,8 +67,7 @@ class SearchFormBaseTest extends KernelTestBase {
    * Tests that buildForm returns expected structure.
    */
   public function testBuildFormStructure(): void {
-    $serviceMap = $this->createMock(ServiceMapInterface::class);
-    $form = $this->createForm($serviceMap);
+    $form = $this->createForm();
 
     $formState = new FormState();
     $built = $form->buildForm([], $formState);
@@ -73,10 +83,8 @@ class SearchFormBaseTest extends KernelTestBase {
    * Tests that an empty address triggers a validation error.
    */
   public function testValidateFormEmptyAddress(): void {
-    $serviceMap = $this->createMock(ServiceMapInterface::class);
-    $serviceMap->expects($this->never())->method('getAddressData');
-
-    $form = $this->createForm($serviceMap);
+    // No responses: a request would fail the test.
+    $form = $this->createForm();
     $formState = new FormState();
     $formState->setValue('home_address', '');
 
@@ -89,15 +97,12 @@ class SearchFormBaseTest extends KernelTestBase {
   }
 
   /**
-   * Tests that an unresolvable address triggers a validation error.
+   * Tests that an unresolvable address or a failing search is an error.
    */
-  public function testValidateFormUnresolvableAddress(): void {
-    $serviceMap = $this->createMock(ServiceMapInterface::class);
-    $serviceMap->expects($this->once())
-      ->method('getAddressData')
-      ->willReturn(NULL);
-
-    $form = $this->createForm($serviceMap);
+  #[TestWith(['{"results": []}'], 'no results')]
+  #[TestWith([''], 'search failure')]
+  public function testValidateFormAddressNotFound(string $body): void {
+    $form = $this->createForm([new Response(body: $body)]);
     $formState = new FormState();
     $formState->setValue('home_address', 'Nonexistent Street 99');
 
@@ -113,15 +118,16 @@ class SearchFormBaseTest extends KernelTestBase {
    * Tests that a valid address passes validation.
    */
   public function testValidateFormValidAddress(): void {
-    $serviceMap = $this->createMock(ServiceMapInterface::class);
-    $serviceMap->expects($this->once())
-      ->method('getAddressData')
-      ->willReturn(new Address(
-        StreetName::createFromArray(['fi' => 'Kotikatu 1']),
-        Location::createFromArray(['coordinates' => [60.171, 24.934], 'type' => 'Point']),
-      ));
-
-    $form = $this->createForm($serviceMap);
+    $form = $this->createForm([
+      new Response(body: (string) json_encode([
+        'results' => [
+          [
+            'name' => ['fi' => 'Kotikatu 1'],
+            'location' => ['coordinates' => [24.934, 60.171], 'type' => 'Point'],
+          ],
+        ],
+      ])),
+    ]);
     $formState = new FormState();
     $formState->setValue('home_address', 'Kotikatu 1');
 
@@ -135,8 +141,7 @@ class SearchFormBaseTest extends KernelTestBase {
    * Tests that submitForm sets the redirect correctly.
    */
   public function testSubmitFormSetsRedirect(): void {
-    $serviceMap = $this->createMock(ServiceMapInterface::class);
-    $form = $this->createForm($serviceMap);
+    $form = $this->createForm();
 
     $formState = new FormState();
     $formState->setValue('home_address', 'Kotikatu 1');
