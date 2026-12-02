@@ -158,4 +158,22 @@ trait HtmxContainerTrait {
     );
   }
 
+  /**
+   * Constructs a render array for the district statistics.
+   *
+   * @param \Symfony\Component\HttpFoundation\Request $request
+   *   The request.
+   *
+   * @return array<string, mixed>
+   *   The render array.
+   */
+  protected function buildStatisticsHtmxContainer(Request $request) : array {
+    return $this->buildHtmxRenderArray(
+      'helfi_etusivu.helsinki_near_you_statistics_htmx',
+      $request,
+      3,
+      new Attribute(),
+    );
+  }
+
 }

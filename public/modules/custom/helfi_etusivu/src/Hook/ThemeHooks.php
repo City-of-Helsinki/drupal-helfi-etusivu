@@ -100,6 +100,15 @@ final class ThemeHooks {
         ],
         'template' => 'helsinki-near-you-results-page',
       ],
+      'helsinki_near_you_statistics_item' => [
+        'variables' => [
+          'icon' => NULL,
+          'value' => NULL,
+          'label' => NULL,
+          'period' => NULL,
+        ],
+        'template' => 'helsinki-near-you-statistics-item',
+      ],
       'helsinki_near_you_event_item' => [
         'variables' => [
           'title' => NULL,

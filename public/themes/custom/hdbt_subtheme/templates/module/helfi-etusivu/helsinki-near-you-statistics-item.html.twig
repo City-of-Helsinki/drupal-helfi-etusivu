@@ -1,0 +1,7 @@
+<div class="district-statistic">
+  {% if icon %}
+    {% include '@hdbt/misc/icon.twig' with {icon: icon, class: 'district-statistic__icon'} only %}
+  {% endif %}
+  <div class="district-statistic__value">{{ value }}</div>
+  <div class="district-statistic__label">{{ label }} ({{ period }})</div>
+</div>
