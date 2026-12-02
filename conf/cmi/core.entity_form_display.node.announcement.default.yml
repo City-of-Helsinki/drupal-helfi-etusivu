@@ -136,6 +136,13 @@ content:
       match_operator: CONTAINS
       match_limit: 20
     third_party_settings: {  }
+  field_publish_externally:
+    type: boolean_checkbox
+    weight: 12
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   langcode:
     type: language_select
     weight: 1
@@ -207,14 +214,8 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_publish_externally:
-    type: boolean_checkbox
-    weight: 12
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
 hidden:
+  ai_summary: true
   hide_sidebar_navigation: true
   promote: true
   sticky: true
