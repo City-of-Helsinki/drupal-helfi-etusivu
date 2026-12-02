@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace Drupal\helfi_etusivu\HelsinkiNearYou\Statistics;
 
-use Drupal\Core\Security\TrustedCallbackInterface;
-use Drupal\helfi_api_base\ServiceMap\DTO\Address;
-
 /**
  * Builds the district statistics tiles for 'Helsinki near you'.
  */
-final readonly class LazyBuilder implements TrustedCallbackInterface {
+final readonly class LazyBuilder {
 
   /**
    * HDS icons.
@@ -29,13 +26,13 @@ final readonly class LazyBuilder implements TrustedCallbackInterface {
   /**
    * A lazy-builder callback.
    *
-   * @param \Drupal\helfi_api_base\ServiceMap\DTO\Address $address
-   *   The address.
+   * @param string $areaCode
+   *   The district area code.
    *
    * @return array<string, mixed>
    *   The render array.
    */
-  public function build(Address $address) : array {
+  public function build(string $areaCode) : array {
     $build = [
       '#cache' => [
         'max-age' => 0,
@@ -43,14 +40,7 @@ final readonly class LazyBuilder implements TrustedCallbackInterface {
       '#theme' => 'helsinki_near_you_lazy_builder_content',
     ];
 
-    try {
-      $collection = $this->statisticsService->getStatistics($address);
-    }
-    catch (StatisticsException) {
-      return $build + ['#has_error' => TRUE];
-    }
-
-    foreach ($collection->figures ?? [] as $figure) {
+    foreach ($this->statisticsService->getStatistics($areaCode)->figures as $figure) {
       if (!$figure->hasValue()) {
         continue;
       }
@@ -65,19 +55,12 @@ final readonly class LazyBuilder implements TrustedCallbackInterface {
       ];
     }
 
-    // Every dataset failed, or the address is outside every district.
+    // Every dataset failed, or the area code is unknown.
     if (empty($build['#content'])) {
       return $build + ['#has_error' => TRUE];
     }
 
     return $build;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public static function trustedCallbacks() : array {
-    return ['build'];
   }
 
 }

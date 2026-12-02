@@ -51,14 +51,11 @@ services:
   # Neighbourhood statistics services.
   Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\JsonClient: ~
 
-  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DistrictResolver: ~
-  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DistrictResolverInterface: '@Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DistrictResolver'
-
   Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsClient: ~
   Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsClientInterface: '@Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsClient'
 
   Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsService: ~
-  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsServiceInterface: '@Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsService'
+  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\LazyBuilder: ~
 
   Drupal\helfi_etusivu\EventSubscriber\ElasticsearchEventSubscriber: ~
 

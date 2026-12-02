@@ -55,6 +55,34 @@ interface StatisticsClientInterface {
   public function getDwellings(string $areaCode) : Figure;
 
   /**
+   * Gets the net migration (kokonaisnettomuutto) of an area.
+   *
+   * @param string $areaCode
+   *   The area code.
+   *
+   * @return \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\Figure
+   *   The figure. Its value is NULL when the area has no data.
+   *
+   * @throws \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsException
+   *   Thrown when the API request fails.
+   */
+  public function getNetMigration(string $areaCode) : Figure;
+
+  /**
+   * Gets the number of households (asuntokunnat) of an area.
+   *
+   * @param string $areaCode
+   *   The area code.
+   *
+   * @return \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\Figure
+   *   The figure. Its value is NULL when the area has no data.
+   *
+   * @throws \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsException
+   *   Thrown when the API request fails.
+   */
+  public function getHouseholds(string $areaCode) : Figure;
+
+  /**
    * Gets the latest available value of a table's period variable.
    *
    * The tables are updated on their own schedules, so the current period is

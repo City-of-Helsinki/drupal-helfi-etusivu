@@ -57,6 +57,33 @@ final readonly class District {
   }
 
   /**
+   * Builds a district from administrative division results.
+   *
+   * @param array<int, array<string, mixed>> $divisions
+   *   The division results.
+   *
+   * @throws \InvalidArgumentException
+   */
+  public static function createFromDivisions(array $divisions) : ?self {
+    $byType = array_column($divisions, NULL, 'type');
+
+    // Only the statistical district carries the area code.
+    if (empty($byType['statistical_district']['origin_id'])) {
+      return NULL;
+    }
+
+    // Array union keeps the left operand's keys, so the Finnish-only name of
+    // the statistical district fills in only what the sub district lacks.
+    $names = ($byType['sub_district']['name'] ?? [])
+      + ($byType['statistical_district']['name'] ?? []);
+
+    return self::create(
+      (string) $byType['statistical_district']['origin_id'],
+      $names,
+    );
+  }
+
+  /**
    * Gets the district name for the given language.
    *
    * @param string $language

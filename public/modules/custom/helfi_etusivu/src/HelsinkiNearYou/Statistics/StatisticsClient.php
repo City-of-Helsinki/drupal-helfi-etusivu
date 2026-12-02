@@ -28,6 +28,10 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
   private const TABLE_DWELLINGS = 'asu/askan/alu_askan_005l.px';
 
+  private const TABLE_MIGRATION = 'vrm/vamuu/alu_vamuu_010g.px';
+
+  private const TABLE_HOUSEHOLDS = 'asu/asas/alu_asas_005d.px';
+
   /**
    * Response cache lifetime.
    *
@@ -154,6 +158,50 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
       unit: $unit,
       period: $period,
       breakdown: $breakdown,
+    );
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getNetMigration(string $areaCode) : Figure {
+    $period = $this->getLatestPeriod(self::TABLE_MIGRATION, 'Vuosi');
+
+    $dataset = $this->query(self::TABLE_MIGRATION, [
+      $this->selection('Alue', [$areaCode]),
+      $this->selection('Ikä', ['ALL']),
+      // '5' is 'Kokonaisnettomuutto': moves in minus moves out, including
+      // moves within the city.
+      $this->selection('Tiedot', ['5']),
+      $this->selection('Vuosi', [$period]),
+    ]);
+
+    return new Figure(
+      key: 'migration',
+      label: new TranslatableMarkup('Net migration', [], self::CONTEXT),
+      value: $dataset->value(),
+      period: $period,
+    );
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getHouseholds(string $areaCode) : Figure {
+    $period = $this->getLatestPeriod(self::TABLE_HOUSEHOLDS, 'Vuosi');
+
+    $dataset = $this->query(self::TABLE_HOUSEHOLDS, [
+      $this->selection('Alue', [$areaCode]),
+      $this->selection('Asuntokunnan koko', ['ALL']),
+      $this->selection('Tiedot', ['lkm_askun']),
+      $this->selection('Vuosi', [$period]),
+    ]);
+
+    return new Figure(
+      key: 'households',
+      label: new TranslatableMarkup('Households', [], self::CONTEXT),
+      value: $dataset->value(),
+      period: $period,
     );
   }
 

@@ -122,6 +122,24 @@
       {% endblock component_content %}
     {% endembed %}
 
+    {# Statistics Section #}
+    {% if statistics_section %}
+      {% embed "@hdbt/misc/component.twig" with
+        {
+          component_classes: [
+            'component--district-statistics',
+            'component--hardcoded',
+          ],
+          component_title: '@district in numbers'|t({'@district': statistics_district}, {'context': 'Helsinki near you'}),
+          component_content_class: 'district-statistics',
+        }
+      %}
+        {% block component_content %}
+          {{ statistics_section }}
+        {% endblock component_content %}
+      {% endembed %}
+    {% endif %}
+
     {# Parking Section #}
     {% embed "@hdbt/misc/component.twig" with
       {

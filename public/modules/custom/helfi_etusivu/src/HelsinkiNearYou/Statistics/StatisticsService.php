@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\helfi_etusivu\HelsinkiNearYou\Statistics;
 
 use Drupal\Core\Utility\Error;
-use Drupal\helfi_api_base\ServiceMap\DTO\Address;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\Collection;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -16,10 +15,9 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * The district is required, the datasets are not: each is fetched on its own
  * so that one failure still leaves the others available.
  */
-final readonly class StatisticsService implements StatisticsServiceInterface {
+readonly class StatisticsService {
 
   public function __construct(
-    private DistrictResolverInterface $districtResolver,
     private StatisticsClientInterface $client,
     #[Autowire(service: 'logger.channel.helfi_etusivu')]
     private LoggerInterface $logger,
@@ -27,19 +25,22 @@ final readonly class StatisticsService implements StatisticsServiceInterface {
   }
 
   /**
-   * {@inheritdoc}
+   * Gets the statistics of the district.
+   *
+   * @param string $areaCode
+   *   The area code.
+   *
+   * @return \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\Collection
+   *   The statistics.
+   *
+   * @throws \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsException
+   *   Thrown when the district cannot be resolved.
    */
-  public function getStatistics(Address $address) : ?Collection {
-    $district = $this->districtResolver->resolve($address->location);
-
-    if (!$district) {
-      return NULL;
-    }
-
+  public function getStatistics(string $areaCode) : Collection {
     $datasets = [
-      'population' => fn () => $this->client->getPopulation($district->code),
-      'income' => fn () => $this->client->getAverageIncome($district->code),
-      'dwellings' => fn () => $this->client->getDwellings($district->code),
+      'population' => fn () => $this->client->getPopulation($areaCode),
+      'migration' => fn () => $this->client->getNetMigration($areaCode),
+      'households' => fn () => $this->client->getHouseholds($areaCode),
     ];
 
     $figures = [];
@@ -52,7 +53,7 @@ final readonly class StatisticsService implements StatisticsServiceInterface {
       }
     }
 
-    return new Collection($district, $figures);
+    return new Collection($areaCode, $figures);
   }
 
 }

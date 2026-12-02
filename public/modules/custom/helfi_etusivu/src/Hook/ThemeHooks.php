@@ -93,6 +93,8 @@ final class ThemeHooks {
           'roadwork_archive_url' => NULL,
           'vehicle_removal_section' => NULL,
           'vehicle_removal_archive_url' => NULL,
+          'statistics_district' => NULL,
+          'statistics_section' => NULL,
           'feedback_section' => NULL,
           'feedback_archive_url' => NULL,
           'events_section' => NULL,

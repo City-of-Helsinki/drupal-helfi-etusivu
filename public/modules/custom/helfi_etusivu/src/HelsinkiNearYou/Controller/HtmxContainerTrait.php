@@ -7,6 +7,7 @@ namespace Drupal\helfi_etusivu\HelsinkiNearYou\Controller;
 use Drupal\Core\Htmx\Htmx;
 use Drupal\Core\Template\Attribute;
 use Drupal\Core\Url;
+use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\District;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -46,14 +47,16 @@ trait HtmxContainerTrait {
    *   The preview attributes or null.
    * @param string|null $searchingLabel
    *   The label shown on ghost cards while loading, or null.
+   * @param array<string, string> $query
+   *   Extra query parameters for the htmx request.
    *
    * @return array
    *   The htmx render array.
    */
-  protected function buildHtmxRenderArray(string $route, Request $request, ?int $limit = NULL, ?Attribute $attributes = NULL, ?string $searchingLabel = NULL): array {
+  protected function buildHtmxRenderArray(string $route, Request $request, ?int $limit = NULL, ?Attribute $attributes = NULL, ?string $searchingLabel = NULL, array $query = []): array {
     $htmx = new Htmx();
     $htmx->get(new Url($route, options: [
-      'query' => array_merge(['limit' => $limit], $request->query->all()),
+      'query' => array_merge(['limit' => $limit], $request->query->all(), $query),
     ]))
       ->trigger('load');
 
@@ -163,16 +166,26 @@ trait HtmxContainerTrait {
    *
    * @param \Symfony\Component\HttpFoundation\Request $request
    *   The request.
+   * @param \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\District $district
+   *   The district.
    *
    * @return array<string, mixed>
    *   The render array.
    */
-  protected function buildStatisticsHtmxContainer(Request $request) : array {
+  protected function buildStatisticsHtmxContainer(Request $request, District $district) : array {
     return $this->buildHtmxRenderArray(
       'helfi_etusivu.helsinki_near_you_statistics_htmx',
       $request,
       3,
       new Attribute(),
+      // The district is already resolved for the section title, so it is
+      // passed along to save the htmx request from resolving it again. The
+      // area code ends up in upstream API requests and cache keys, so it is
+      // signed to make the htmx route accept only codes resolved here.
+      query: [
+        'district' => $district->code,
+        'signature' => StatisticsController::signAreaCode($district->code),
+      ],
     );
   }
 

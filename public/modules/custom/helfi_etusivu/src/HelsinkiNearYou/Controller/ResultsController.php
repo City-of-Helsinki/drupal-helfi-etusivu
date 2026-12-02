@@ -19,6 +19,7 @@ use Drupal\helfi_api_base\ServiceMap\ServiceMapException;
 use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
 use Drupal\helfi_paragraphs_news_list\Entity\ExternalEntity\Term;
 use Drupal\helfi_etusivu\HelsinkiNearYou\RoadworkData\RoadworkDataServiceInterface;
+use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\District;
 use GuzzleHttp\Exception\ConnectException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -61,6 +62,10 @@ final class ResultsController extends ControllerBase {
     }
     try {
       $address = $this->serviceMap->search(urldecode($address))[0] ?? NULL;
+
+      if (!$address) {
+        return $this->redirect('helfi_etusivu.helsinki_near_you');
+      }
     }
     catch (ServiceMapException $e) {
       // Don't log the connection errors, like timeouts. The API is expected
@@ -68,15 +73,13 @@ final class ResultsController extends ControllerBase {
       if (!$e->getPrevious() instanceof ConnectException) {
         Error::logException($this->logger, $e);
       }
-      $address = NULL;
+
+      return $this->redirect('helfi_etusivu.helsinki_near_you');
     }
 
     // Store address data in request attributes for use by blocks.
     $request->attributes->set('helsinki_near_you_address', $address);
 
-    if (!$address) {
-      return $this->redirect('helfi_etusivu.helsinki_near_you');
-    }
     $langcode = $this->languageManager
       ->getCurrentLanguage()
       ->getId();
@@ -87,8 +90,13 @@ final class ResultsController extends ControllerBase {
       'neighbourhoods' => array_values(array_map(static fn (Term $term) => $term->getTid(), $neighborhoods)),
     ];
 
-    return [
+    $build = [
       '#theme' => 'helsinki_near_you_results_page',
+    ];
+
+    $this->applyStatistics($request, $address->location, $build);
+
+    return $build + [
       '#attached' => [
         'drupalSettings' => [
           'helfi_news_archive' => [
@@ -130,9 +138,45 @@ final class ResultsController extends ControllerBase {
       ]),
       '#feedback_section' => $this->buildFeedbackHtmxContainer($request, 3),
       '#cache' => [
-        'contexts' => ['url.query_args:home_address'],
+        'contexts' => ['url.query_args:home_address', 'url.query_args:debug'],
         'tags' => ['roadwork_section'],
       ],
+    ];
+  }
+
+  /**
+   * Add statistics to the build array.
+   *
+   * @phpstan-param array<string, mixed> $build
+   */
+  private function applyStatistics(Request $request, Location $location, array &$build) : void {
+    // @todo UHF-13873: Remove query parameter check.
+    if (!$request->query->has('debug')) {
+      return;
+    }
+
+    try {
+      $divisions = $this->serviceMap->getDivisions($location, ['statistical_district', 'sub_district']);
+    }
+    catch (ServiceMapException $e) {
+      if (!$e->getPrevious() instanceof ConnectException) {
+        Error::logException($this->logger, $e);
+      }
+
+      return;
+    }
+
+    if (!$district = District::createFromDivisions($divisions)) {
+      return;
+    }
+
+    $langcode = $this->languageManager
+      ->getCurrentLanguage()
+      ->getId();
+
+    $build += [
+      '#statistics_district' => $district->getName($langcode),
+      '#statistics_section' => $this->buildStatisticsHtmxContainer($request, $district),
     ];
   }
 
