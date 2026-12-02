@@ -6,6 +6,7 @@ namespace Drupal\Tests\helfi_etusivu\Kernel\HelsinkiNearYou\Statistics;
 
 use Drupal\Tests\helfi_api_base\Kernel\KernelTestBase;
 use Drupal\Tests\helfi_api_base\Traits\ApiTestTrait;
+use Drupal\Tests\helfi_etusivu\Traits\StatisticsResponseTrait;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsService;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\Group;
@@ -22,6 +23,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 class StatisticsServiceTest extends KernelTestBase {
 
   use ApiTestTrait;
+  use StatisticsResponseTrait;
 
   /**
    * {@inheritdoc}
@@ -76,41 +78,6 @@ class StatisticsServiceTest extends KernelTestBase {
     $this->assertSame(['population', 'households'], array_keys($collection->figures));
     $this->assertSame(9549.0, $collection->figures['population']->value);
     $this->assertSame(5938.0, $collection->figures['households']->value);
-  }
-
-  /**
-   * Builds a table metadata response.
-   *
-   * @param string $variable
-   *   The period variable.
-   * @param array<string> $values
-   *   The period values.
-   *
-   * @return \GuzzleHttp\Psr7\Response
-   *   The response.
-   */
-  private function metadataResponse(string $variable, array $values) : Response {
-    return new Response(200, body: json_encode([
-      'title' => 'Test table',
-      'variables' => [['code' => $variable, 'text' => $variable, 'values' => $values]],
-    ], JSON_THROW_ON_ERROR));
-  }
-
-  /**
-   * Builds a single cell dataset response.
-   *
-   * @param mixed $value
-   *   The value.
-   *
-   * @return \GuzzleHttp\Psr7\Response
-   *   The response.
-   */
-  private function valueResponse(mixed $value) : Response {
-    return new Response(200, body: json_encode([
-      'id' => ['Alue', 'Vuosi', 'Tiedot'],
-      'size' => [1, 1, 1],
-      'value' => [$value],
-    ], JSON_THROW_ON_ERROR));
   }
 
 }

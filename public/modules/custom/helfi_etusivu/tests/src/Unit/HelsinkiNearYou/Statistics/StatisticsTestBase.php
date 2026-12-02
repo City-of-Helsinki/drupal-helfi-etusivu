@@ -9,6 +9,7 @@ use Drupal\Core\Cache\MemoryBackend;
 use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Tests\UnitTestCase;
 use Drupal\Tests\helfi_api_base\Traits\ApiTestTrait;
+use Drupal\Tests\helfi_etusivu\Traits\StatisticsResponseTrait;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\JsonClient;
 use GuzzleHttp\ClientInterface;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -20,6 +21,7 @@ abstract class StatisticsTestBase extends UnitTestCase {
 
   use ApiTestTrait;
   use ProphecyTrait;
+  use StatisticsResponseTrait;
 
   /**
    * {@inheritdoc}
@@ -57,44 +59,6 @@ abstract class StatisticsTestBase extends UnitTestCase {
       $time->reveal(),
       15,
     );
-  }
-
-  /**
-   * Builds a single cell json-stat2 dataset.
-   *
-   * @param mixed $value
-   *   The cell value.
-   *
-   * @return array<mixed>
-   *   The dataset.
-   */
-  protected function singleValueDataset(mixed $value) : array {
-    return [
-      'id' => ['Alue', 'Vuosi', 'Tiedot'],
-      'size' => [1, 1, 1],
-      'value' => [$value],
-    ];
-  }
-
-  /**
-   * Builds table metadata with the given period values.
-   *
-   * @param string $variable
-   *   The period variable code.
-   * @param array<string> $values
-   *   The period values, oldest first.
-   *
-   * @return array<mixed>
-   *   The metadata.
-   */
-  protected function metadata(string $variable, array $values) : array {
-    return [
-      'title' => 'Test table',
-      'variables' => [
-        ['code' => 'Alue', 'text' => 'Alue', 'values' => ['0911101010']],
-        ['code' => $variable, 'text' => $variable, 'values' => $values],
-      ],
-    ];
   }
 
   /**

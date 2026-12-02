@@ -24,17 +24,14 @@ class StatisticsClientTest extends StatisticsTestBase {
    */
   public function testGetLatestPeriod() : void {
     $http = $this->createMockHttpClient([
-      new Response(200, body: json_encode(
-        $this->metadata('Neljännesvuosi', ['2025Q4', '2026Q1', '2026Q2']),
-        JSON_THROW_ON_ERROR,
-      )),
+      $this->metadataResponse('Neljännesvuosi', ['2025Q4', '2026Q1', '2026Q2']),
     ]);
     $sut = new StatisticsClient($this->getJsonClient($http));
 
     $this->assertSame('2026Q2', $sut->getLatestPeriod('vrm/ennak/alu_ennak_001b.px', 'Neljännesvuosi'));
 
     $http = $this->createMockHttpClient([
-      new Response(200, body: json_encode($this->metadata('Vuosi', ['2024']), JSON_THROW_ON_ERROR)),
+      $this->metadataResponse('Vuosi', ['2024']),
     ]);
     $sut = new StatisticsClient($this->getJsonClient($http));
 
@@ -53,8 +50,8 @@ class StatisticsClientTest extends StatisticsTestBase {
    */
   public function testSingleValueFigures() : void {
     $http = $this->createMockHttpClient([
-      new Response(200, body: json_encode($this->metadata('Neljännesvuosi', ['2026Q2']), JSON_THROW_ON_ERROR)),
-      new Response(200, body: json_encode($this->singleValueDataset(7465), JSON_THROW_ON_ERROR)),
+      $this->metadataResponse('Neljännesvuosi', ['2026Q2']),
+      $this->valueResponse(7465),
     ]);
     $population = (new StatisticsClient($this->getJsonClient($http)))->getPopulation('0911101010');
 
@@ -66,8 +63,8 @@ class StatisticsClientTest extends StatisticsTestBase {
     $this->assertSame('people', $this->untranslated($population->unit));
 
     $http = $this->createMockHttpClient([
-      new Response(200, body: json_encode($this->metadata('Vuosi', ['2023', '2024']), JSON_THROW_ON_ERROR)),
-      new Response(200, body: json_encode($this->singleValueDataset(66895.8), JSON_THROW_ON_ERROR)),
+      $this->metadataResponse('Vuosi', ['2023', '2024']),
+      $this->valueResponse(66895.8),
     ]);
     $income = (new StatisticsClient($this->getJsonClient($http)))->getAverageIncome('0911101010');
 
@@ -79,8 +76,8 @@ class StatisticsClientTest extends StatisticsTestBase {
 
     // A suppressed cell must read as "no data", not as zero.
     $http = $this->createMockHttpClient([
-      new Response(200, body: json_encode($this->metadata('Neljännesvuosi', ['2026Q2']), JSON_THROW_ON_ERROR)),
-      new Response(200, body: json_encode($this->singleValueDataset(NULL), JSON_THROW_ON_ERROR)),
+      $this->metadataResponse('Neljännesvuosi', ['2026Q2']),
+      $this->valueResponse(NULL),
     ]);
     $suppressed = (new StatisticsClient($this->getJsonClient($http)))->getPopulation('0911101010');
 
@@ -100,7 +97,7 @@ class StatisticsClientTest extends StatisticsTestBase {
     foreach ([FALSE, TRUE] as $transposed) {
       $case = $transposed ? 'transposed' : 'row major';
       $http = $this->createMockHttpClient([
-        new Response(200, body: json_encode($this->metadata('Vuosi', ['2025']), JSON_THROW_ON_ERROR)),
+        $this->metadataResponse('Vuosi', ['2025']),
         new Response(200, body: json_encode($this->dwellingsDataset($transposed), JSON_THROW_ON_ERROR)),
       ]);
       $figure = (new StatisticsClient($this->getJsonClient($http)))->getDwellings('0913301102');
@@ -141,7 +138,7 @@ class StatisticsClientTest extends StatisticsTestBase {
     $dataset['value'] = [5938, 0, 11, 0, 25, 0, 5898, 0, 4, 0];
 
     $http = $this->createMockHttpClient([
-      new Response(200, body: json_encode($this->metadata('Vuosi', ['2025']), JSON_THROW_ON_ERROR)),
+      $this->metadataResponse('Vuosi', ['2025']),
       new Response(200, body: json_encode($dataset, JSON_THROW_ON_ERROR)),
     ]);
     $bucket = (new StatisticsClient($this->getJsonClient($http)))
