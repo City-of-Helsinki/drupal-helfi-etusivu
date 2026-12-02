@@ -18,6 +18,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\helfi_api_base\Environment\EnvironmentEnum;
 use Drupal\helfi_api_base\Environment\EnvironmentResolverInterface;
 use Drupal\helfi_etusivu\Entity\Search\PromotionType;
@@ -954,5 +955,91 @@ function helfi_etusivu_update_11016(): void {
     $path = \Drupal::service(ModuleExtensionList::class)->getPath('helfi_etusivu');
     $source = new FileStorage($path . '/' . InstallStorage::CONFIG_INSTALL_DIRECTORY);
     $config->setData($source->read($name) ?: [])->save();
+  }
+}
+
+/**
+ * UHF-13547: Remove leftovers of modules that no longer exist.
+ */
+function helfi_etusivu_update_11017(): void {
+  // These modules were removed from the codebase without being uninstalled
+  // first, which makes 'drush updatedb' warn about them.
+  \Drupal::keyValue('system.schema')
+    ->deleteMultiple(['helfi_frontpage', 'helfi_news_archive']);
+
+  // The fields of the removed helfi_annif module were deleted, but their
+  // deleted field tables were never purged, and nothing references them
+  // anymore.
+  $schema = \Drupal::database()->schema();
+  $columns = [
+    'annif_keywords_target_id',
+    'annif_suggested_topics_target_id',
+    'show_annif_block_value',
+  ];
+
+  foreach ($schema->findTables('field_deleted_%') as $table) {
+    foreach ($columns as $column) {
+      if ($schema->fieldExists($table, $column)) {
+        $schema->dropTable($table);
+        break;
+      }
+    }
+  }
+}
+
+/**
+ * UHF-13547: Fix search promotion field storage definitions.
+ */
+function helfi_etusivu_update_11018(): void {
+  $entity_type_id = 'helfi_search_promotion';
+  $manager = \Drupal::entityDefinitionUpdateManager();
+
+  // The promotion entity provides its own owner, published and changed
+  // fields, so the content translation module no longer provides these.
+  $fields = [
+    'content_translation_uid',
+    'content_translation_status',
+    'content_translation_changed',
+  ];
+
+  foreach ($fields as $field_name) {
+    if ($definition = $manager->getFieldStorageDefinition($field_name, $entity_type_id)) {
+      $manager->uninstallFieldStorageDefinition($definition);
+    }
+  }
+
+  // helfi_etusivu_update_11005() added the bundle column manually without
+  // storing its schema data, which is required to update the field. Store
+  // the schema of the existing column, so the update below adds the missing
+  // indexes.
+  $schema_data = \Drupal::keyValue('entity.storage_schema.sql');
+  $key = "$entity_type_id.field_schema_data.bundle";
+
+  if (!$schema_data->has($key)) {
+    $column = [
+      'description' => 'The ID of the target entity.',
+      'type' => 'varchar_ascii',
+      'length' => EntityTypeInterface::BUNDLE_MAX_LENGTH,
+      'not null' => TRUE,
+    ];
+    $schema_data->set($key, [
+      $entity_type_id => ['fields' => ['bundle' => $column]],
+      "{$entity_type_id}_data" => ['fields' => ['bundle' => $column]],
+    ]);
+  }
+
+  $definitions = \Drupal::service(EntityFieldManagerInterface::class)
+    ->getFieldStorageDefinitions($entity_type_id);
+  $manager->updateFieldStorageDefinition($definitions['bundle']);
+}
+
+/**
+ * UHF-13547: Re-store the paragraph field_api_url storage definition.
+ */
+function helfi_etusivu_update_11019(): void {
+  // The installed definition was stored during a config sync, and differs
+  // from the current one only by its runtime flags.
+  if ($definition = FieldStorageConfig::loadByName('paragraph', 'field_api_url')) {
+    \Drupal::entityDefinitionUpdateManager()->updateFieldStorageDefinition($definition);
   }
 }
