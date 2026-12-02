@@ -20,17 +20,17 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
   use CacheKeyTrait;
 
-  private const BASE_URL = 'https://stat.hel.fi/api/v1/fi/Aluesarjat/';
+  private const string BASE_URL = 'https://stat.hel.fi/api/v1/fi/Aluesarjat/';
 
-  private const TABLE_POPULATION = 'vrm/ennak/alu_ennak_001b.px';
+  private const string TABLE_POPULATION = 'vrm/ennak/alu_ennak_001b.px';
 
-  private const TABLE_INCOME = 'tul/vatul/alu_vatul_011r.px';
+  private const string TABLE_INCOME = 'tul/vatul/alu_vatul_011r.px';
 
-  private const TABLE_DWELLINGS = 'asu/askan/alu_askan_005l.px';
+  private const string TABLE_MIGRATION = 'vrm/vamuu/alu_vamuu_010g.px';
 
-  private const TABLE_MIGRATION = 'vrm/vamuu/alu_vamuu_010g.px';
+  private const string TABLE_DWELLINGS = 'asu/askan/alu_askan_005l.px';
 
-  private const TABLE_HOUSEHOLDS = 'asu/asas/alu_asas_005d.px';
+  private const string TABLE_HOUSEHOLDS = 'asu/asas/alu_asas_005d.px';
 
   /**
    * Response cache lifetime.
@@ -38,9 +38,9 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
    * The source data changes quarterly at most, and the API's rate limits are
    * undocumented.
    */
-  private const TTL = 86400;
+  private const int TTL = 86400;
 
-  private const CONTEXT = ['context' => 'Helsinki near you'];
+  private const array CONTEXT = ['context' => 'Helsinki near you'];
 
   public function __construct(
     private JsonClient $client,
@@ -62,9 +62,9 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
     return new Figure(
       key: 'population',
-      label: new TranslatableMarkup('Preliminary population', [], self::CONTEXT),
+      label: (string) new TranslatableMarkup('Preliminary population', [], self::CONTEXT),
       value: $dataset->value(),
-      unit: new TranslatableMarkup('people', [], self::CONTEXT),
+      unit: (string) new TranslatableMarkup('people', [], self::CONTEXT),
       period: $period,
     );
   }
@@ -83,9 +83,9 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
     return new Figure(
       key: 'income',
-      label: new TranslatableMarkup('State-taxable income, average', [], self::CONTEXT),
+      label: (string) new TranslatableMarkup('State-taxable income, average', [], self::CONTEXT),
       value: $dataset->value(),
-      unit: new TranslatableMarkup('euros', [], self::CONTEXT),
+      unit: (string) new TranslatableMarkup('euros', [], self::CONTEXT),
       period: $period,
     );
   }
@@ -107,7 +107,7 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
     $types = $dataset->categories('Talotyyppi');
     $years = $dataset->categories('Valmistumisvuosi');
-    $unit = new TranslatableMarkup('dwellings', [], self::CONTEXT);
+    $unit = (string) new TranslatableMarkup('dwellings', [], self::CONTEXT);
 
     $total = NULL;
     $breakdown = [];
@@ -153,7 +153,7 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
     return new Figure(
       key: 'dwellings',
-      label: new TranslatableMarkup('Dwellings by building type and completion year', [], self::CONTEXT),
+      label: (string) new TranslatableMarkup('Dwellings by building type and completion year', [], self::CONTEXT),
       value: $total,
       unit: $unit,
       period: $period,
@@ -178,7 +178,7 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
     return new Figure(
       key: 'migration',
-      label: new TranslatableMarkup('Net migration', [], self::CONTEXT),
+      label: (string) new TranslatableMarkup('Net migration', [], self::CONTEXT),
       value: $dataset->value(),
       period: $period,
     );
@@ -199,7 +199,7 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
 
     return new Figure(
       key: 'households',
-      label: new TranslatableMarkup('Households', [], self::CONTEXT),
+      label: (string) new TranslatableMarkup('Households', [], self::CONTEXT),
       value: $dataset->value(),
       period: $period,
     );
@@ -286,17 +286,17 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
    * @param string|null $fallback
    *   The dataset's own label, used if the variable gains a new value.
    *
-   * @return string|\Drupal\Core\StringTranslation\TranslatableMarkup
+   * @return string
    *   The label.
    */
-  private function buildingTypeLabel(string $key, ?string $fallback) : string|TranslatableMarkup {
+  private function buildingTypeLabel(string $key, ?string $fallback) : string {
     // The strings have to be literals here, or they are not extractable for
     // translation.
     return match ($key) {
-      '1' => new TranslatableMarkup('Detached and semi-detached houses', [], self::CONTEXT),
-      '2' => new TranslatableMarkup('Terraced houses', [], self::CONTEXT),
-      '3' => new TranslatableMarkup('Blocks of flats', [], self::CONTEXT),
-      '4' => new TranslatableMarkup('Other buildings', [], self::CONTEXT),
+      '1' => (string) new TranslatableMarkup('Detached and semi-detached houses', [], self::CONTEXT),
+      '2' => (string) new TranslatableMarkup('Terraced houses', [], self::CONTEXT),
+      '3' => (string) new TranslatableMarkup('Blocks of flats', [], self::CONTEXT),
+      '4' => (string) new TranslatableMarkup('Other buildings', [], self::CONTEXT),
       default => $fallback ?? $key,
     };
   }
@@ -309,14 +309,14 @@ final readonly class StatisticsClient implements StatisticsClientInterface {
    * @param string|null $fallback
    *   The dataset's own label.
    *
-   * @return string|\Drupal\Core\StringTranslation\TranslatableMarkup
+   * @return string
    *   The label. Year ranges read the same in every language and are used as
    *   they come.
    */
-  private function completionYearLabel(string $key, ?string $fallback) : string|TranslatableMarkup {
+  private function completionYearLabel(string $key, ?string $fallback) : string {
     // '9999' is the bucket for an unknown completion year.
     if ($key === '9999') {
-      return new TranslatableMarkup('Unknown', [], self::CONTEXT);
+      return (string) new TranslatableMarkup('Unknown', [], self::CONTEXT);
     }
 
     return $fallback ?? $key;

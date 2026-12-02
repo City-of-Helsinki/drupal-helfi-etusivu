@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO;
 
-use Drupal\Core\StringTranslation\TranslatableMarkup;
-
 /**
  * A DTO to store one statistic.
  *
@@ -19,12 +17,11 @@ final readonly class Figure {
    *
    * @param string $key
    *   Machine name, for example 'population'.
-   * @param string|\Drupal\Core\StringTranslation\TranslatableMarkup $label
-   *   The label. A plain string where it comes from the source data, such as
-   *   a year range.
+   * @param string $label
+   *   The label.
    * @param float|null $value
    *   The value, or NULL when unavailable.
-   * @param string|\Drupal\Core\StringTranslation\TranslatableMarkup|null $unit
+   * @param string|null $unit
    *   The unit, for example 'euros'.
    * @param string|null $period
    *   The period the value describes, for example '2026Q2'.
@@ -33,9 +30,9 @@ final readonly class Figure {
    */
   public function __construct(
     public string $key,
-    public string|TranslatableMarkup $label,
+    public string $label,
     public ?float $value,
-    public string|TranslatableMarkup|null $unit = NULL,
+    public ?string $unit = NULL,
     public ?string $period = NULL,
     public array $breakdown = [],
   ) {

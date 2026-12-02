@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\helfi_etusivu\Kernel\HelsinkiNearYou\Statistics;
 
-use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Tests\helfi_api_base\Kernel\KernelTestBase;
 use Drupal\Tests\helfi_api_base\Traits\ApiTestTrait;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsService;
@@ -55,7 +54,7 @@ class StatisticsServiceTest extends KernelTestBase {
     $this->assertSame('2026Q2', $collection->figures['population']->period);
     $this->assertSame(51671.0, $collection->figures['migration']->value);
     $this->assertSame(5938.0, $collection->figures['households']->value);
-    $this->assertSame('Households', $this->untranslated($collection->figures['households']->label));
+    $this->assertSame('Households', $collection->figures['households']->label);
   }
 
   /**
@@ -77,21 +76,6 @@ class StatisticsServiceTest extends KernelTestBase {
     $this->assertSame(['population', 'households'], array_keys($collection->figures));
     $this->assertSame(9549.0, $collection->figures['population']->value);
     $this->assertSame(5938.0, $collection->figures['households']->value);
-  }
-
-  /**
-   * Asserts a label is translatable and returns its source string.
-   *
-   * @param string|\Drupal\Core\StringTranslation\TranslatableMarkup|null $label
-   *   The label or unit.
-   *
-   * @return string
-   *   The untranslated source string.
-   */
-  private function untranslated(string|TranslatableMarkup|null $label) : string {
-    $this->assertInstanceOf(TranslatableMarkup::class, $label);
-
-    return $label->getUntranslatedString();
   }
 
   /**

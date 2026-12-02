@@ -6,7 +6,7 @@ namespace Drupal\Tests\helfi_etusivu\Unit\HelsinkiNearYou\Statistics;
 
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Cache\MemoryBackend;
-use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Tests\UnitTestCase;
 use Drupal\Tests\helfi_api_base\Traits\ApiTestTrait;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\JsonClient;
@@ -20,6 +20,19 @@ abstract class StatisticsTestBase extends UnitTestCase {
 
   use ApiTestTrait;
   use ProphecyTrait;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp() : void {
+    parent::setUp();
+
+    // Labels are cast to strings, which needs the translation service. The
+    // stub returns the source strings untranslated.
+    $container = new ContainerBuilder();
+    $container->set('string_translation', $this->getStringTranslationStub());
+    \Drupal::setContainer($container);
+  }
 
   /**
    * Constructs a JSON client backed by the given HTTP client.
@@ -85,18 +98,20 @@ abstract class StatisticsTestBase extends UnitTestCase {
   }
 
   /**
-   * Asserts a label is translatable and returns its source string.
+   * Asserts a label is set and returns its source string.
    *
-   * @param string|\Drupal\Core\StringTranslation\TranslatableMarkup|null $label
+   * The string translation stub returns source strings as they are.
+   *
+   * @param string|null $label
    *   The label or unit.
    *
    * @return string
    *   The untranslated source string.
    */
-  protected function untranslated(string|TranslatableMarkup|null $label) : string {
-    $this->assertInstanceOf(TranslatableMarkup::class, $label);
+  protected function untranslated(?string $label) : string {
+    $this->assertIsString($label);
 
-    return $label->getUntranslatedString();
+    return $label;
   }
 
 }
