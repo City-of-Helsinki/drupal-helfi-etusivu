@@ -959,14 +959,9 @@ function helfi_etusivu_update_11016(): void {
 }
 
 /**
- * UHF-13547: Remove leftovers of modules that no longer exist.
+ * UHF-13547: Remove the deleted field tables of the helfi_annif module.
  */
 function helfi_etusivu_update_11017(): void {
-  // These modules were removed from the codebase without being uninstalled
-  // first, which makes 'drush updatedb' warn about them.
-  \Drupal::keyValue('system.schema')
-    ->deleteMultiple(['helfi_frontpage', 'helfi_news_archive']);
-
   // The fields of the removed helfi_annif module were deleted, but their
   // deleted field tables were never purged, and nothing references them
   // anymore.
