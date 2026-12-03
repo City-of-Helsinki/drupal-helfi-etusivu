@@ -19,7 +19,7 @@ final class ResidentParkingPrice {
   private const PRICES = [
     'A' => [60, 45],
     'B' => [64.5, 48.4],
-    'C' => [64.5, 48.4],
+    'C' => [69.3, 52],
     'D' => [64.5, 48.4],
     'DC' => [64.5, 48.4],
     'E' => [60, 45],
