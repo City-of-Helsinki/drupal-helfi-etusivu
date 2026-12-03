@@ -18,7 +18,6 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
-use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\helfi_api_base\Environment\EnvironmentEnum;
 use Drupal\helfi_api_base\Environment\EnvironmentResolverInterface;
 use Drupal\helfi_etusivu\Entity\Search\PromotionType;
@@ -959,33 +958,9 @@ function helfi_etusivu_update_11016(): void {
 }
 
 /**
- * UHF-13547: Remove the deleted field tables of the helfi_annif module.
- */
-function helfi_etusivu_update_11017(): void {
-  // The fields of the removed helfi_annif module were deleted, but their
-  // deleted field tables were never purged, and nothing references them
-  // anymore.
-  $schema = \Drupal::database()->schema();
-  $columns = [
-    'annif_keywords_target_id',
-    'annif_suggested_topics_target_id',
-    'show_annif_block_value',
-  ];
-
-  foreach ($schema->findTables('field_deleted_%') as $table) {
-    foreach ($columns as $column) {
-      if ($schema->fieldExists($table, $column)) {
-        $schema->dropTable($table);
-        break;
-      }
-    }
-  }
-}
-
-/**
  * UHF-13547: Fix search promotion field storage definitions.
  */
-function helfi_etusivu_update_11018(): void {
+function helfi_etusivu_update_11017(): void {
   $entity_type_id = 'helfi_search_promotion';
   $manager = \Drupal::entityDefinitionUpdateManager();
 
@@ -1026,15 +1001,4 @@ function helfi_etusivu_update_11018(): void {
   $definitions = \Drupal::service(EntityFieldManagerInterface::class)
     ->getFieldStorageDefinitions($entity_type_id);
   $manager->updateFieldStorageDefinition($definitions['bundle']);
-}
-
-/**
- * UHF-13547: Re-store the paragraph field_api_url storage definition.
- */
-function helfi_etusivu_update_11019(): void {
-  // The installed definition was stored during a config sync, and differs
-  // from the current one only by its runtime flags.
-  if ($definition = FieldStorageConfig::loadByName('paragraph', 'field_api_url')) {
-    \Drupal::entityDefinitionUpdateManager()->updateFieldStorageDefinition($definition);
-  }
 }
