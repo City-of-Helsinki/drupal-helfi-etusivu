@@ -153,6 +153,7 @@ permissions:
   - 'revert page revisions'
   - 'schedule publishing of nodes'
   - 'send performance traces to sentry'
+  - 'send sentry feedback'
   - 'set announcement published on date'
   - 'set landing_page published on date'
   - 'set news_article published on date'
