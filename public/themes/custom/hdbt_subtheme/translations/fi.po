@@ -242,7 +242,7 @@ msgstr "Palautteet ja vikailmoitukset lähelläsi"
 
 msgctxt "Site search, static copy"
 msgid "Search is temporarily unavailable"
-msgstr "Haku ei ole tilapäisesti käytettävissä"
+msgstr "Haku on tilapäisesti poissa käytöstä"
 
 msgctxt "Site search, static copy"
 msgid "You are viewing a previously taken copy of the website and search does not work at the moment. Please try again later."
