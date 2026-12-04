@@ -166,7 +166,11 @@ final class ResultsController extends ControllerBase {
       return;
     }
 
-    if (!$district = District::createFromDivisions($divisions)) {
+    try {
+      $district = District::createFromDivisions($divisions);
+    }
+    catch (\InvalidArgumentException) {
+      // The response is incomplete, leave the statistics out.
       return;
     }
 

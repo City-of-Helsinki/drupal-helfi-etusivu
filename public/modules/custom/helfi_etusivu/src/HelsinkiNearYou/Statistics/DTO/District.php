@@ -62,14 +62,19 @@ final readonly class District {
    * @param array<int, array<string, mixed>> $divisions
    *   The division results.
    *
+   * @return self
+   *   A new instance.
+   *
    * @throws \InvalidArgumentException
+   *   Thrown when the divisions have no statistical district, or it lacks the
+   *   area code or a Finnish name.
    */
-  public static function createFromDivisions(array $divisions) : ?self {
+  public static function createFromDivisions(array $divisions) : self {
     $byType = array_column($divisions, NULL, 'type');
 
     // Only the statistical district carries the area code.
     if (empty($byType['statistical_district']['origin_id'])) {
-      return NULL;
+      throw new \InvalidArgumentException('Missing statistical district.');
     }
 
     // Array union keeps the left operand's keys, so the Finnish-only name of
