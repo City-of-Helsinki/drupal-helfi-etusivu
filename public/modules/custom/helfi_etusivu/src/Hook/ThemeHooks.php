@@ -21,12 +21,13 @@ final class ThemeHooks {
     return [
       'helsinki_near_you_landing_page' => [
         'variables' => [
-          'title' => NULL,
-          'description' => NULL,
           'illustration' => NULL,
           'illustration_url_1x' => NULL,
           'illustration_url_2x' => NULL,
           'illustration_caption' => NULL,
+          'liftup_image' => NULL,
+          'liftup_image_caption' => NULL,
+          'search_form' => NULL,
         ],
         'template' => 'helsinki-near-you-landing-page',
       ],
@@ -92,12 +93,23 @@ final class ThemeHooks {
           'roadwork_archive_url' => NULL,
           'vehicle_removal_section' => NULL,
           'vehicle_removal_archive_url' => NULL,
+          'statistics_district' => NULL,
+          'statistics_section' => NULL,
           'feedback_section' => NULL,
           'feedback_archive_url' => NULL,
           'events_section' => NULL,
           'events_archive_url' => NULL,
         ],
         'template' => 'helsinki-near-you-results-page',
+      ],
+      'helsinki_near_you_statistics_item' => [
+        'variables' => [
+          'icon' => NULL,
+          'value' => NULL,
+          'label' => NULL,
+          'period' => NULL,
+        ],
+        'template' => 'helsinki-near-you-statistics-item',
       ],
       'helsinki_near_you_event_item' => [
         'variables' => [
@@ -133,6 +145,13 @@ final class ThemeHooks {
       'helsinki_near_you_events' => [
         'variables' => [],
         'template' => 'helsinki-near-you-events',
+      ],
+      'helsinki_near_you_landing_page_hero' => [
+        'variables' => [
+          'hero_image' => NULL,
+          'hero_image_author' => NULL,
+        ],
+        'template' => 'helsinki-near-you-landing-page-hero',
       ],
       'helsinki_near_you_hero_block' => [
         'variables' => [
