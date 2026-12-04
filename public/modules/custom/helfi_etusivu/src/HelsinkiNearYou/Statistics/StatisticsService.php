@@ -32,9 +32,6 @@ readonly class StatisticsService {
    *
    * @return \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\Collection
    *   The statistics.
-   *
-   * @throws \Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsException
-   *   Thrown when the district cannot be resolved.
    */
   public function getStatistics(string $areaCode) : Collection {
     $datasets = [
