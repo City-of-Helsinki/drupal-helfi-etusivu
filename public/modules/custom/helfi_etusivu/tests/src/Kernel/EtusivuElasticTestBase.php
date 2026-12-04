@@ -28,7 +28,9 @@ abstract class EtusivuElasticTestBase extends KernelTestBase {
    * {@inheritdoc}
    */
   protected function setUp(): void {
-    $this->indexName = 'test_' . strtolower(str_replace('\\', '_', self::class));
+    // Each test class gets its own index, so that the classes can run in
+    // parallel.
+    $this->indexName = 'test_' . strtolower(str_replace('\\', '_', static::class));
 
     parent::setUp();
 
