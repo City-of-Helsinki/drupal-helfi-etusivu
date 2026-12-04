@@ -7,6 +7,7 @@ namespace Drupal\helfi_etusivu\HelsinkiNearYou\Form;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\helfi_api_base\ServiceMap\ServiceMapException;
 use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -114,7 +115,14 @@ abstract class SearchFormBase extends FormBase {
       return;
     }
 
-    if ($address && !$this->serviceMap->getAddressData(urldecode($address))) {
+    try {
+      $found = (bool) $this->serviceMap->search(urldecode($address));
+    }
+    catch (ServiceMapException) {
+      $found = FALSE;
+    }
+
+    if (!$found) {
       $form['home_address']['#error_title'] = $this->t(
         'No results found for this street address',
         [],
