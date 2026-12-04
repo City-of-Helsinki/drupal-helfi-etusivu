@@ -181,7 +181,7 @@ $site-search-disclaimer-bottom-padding: $spacing-quarter;
 .hdbt-search--react__results--site-search .notification--site-search {
   margin-block: $spacing-and-half;
   overflow: visible;
-  
+
   &::before {
     background-color: $color-black-20;
     content:"";
@@ -201,4 +201,19 @@ $site-search-disclaimer-bottom-padding: $spacing-quarter;
 // Notification that there are contact hits with the submitted search.
 .hdbt-search--react__results--site-search .notification--site-search-contacts {
   margin-block-end: $spacing;
+}
+
+// Show search disabled message when static copy is active.
+.site-search__static-copy-notice {
+  display: none;
+}
+
+html:has(#static-copy-timestamp) {
+  .site-search__static-copy-notice {
+    display: block;
+  }
+
+  .site-search .component--react-search {
+    display: none;
+  }
 }

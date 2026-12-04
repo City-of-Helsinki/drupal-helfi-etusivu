@@ -238,3 +238,11 @@ msgstr "Bläddra bland den respons och de felanmälningar som stadsbor har skick
 msgctxt "Helsinki near you"
 msgid "Feedback and fault reports near you"
 msgstr "Respons och felanmälningar nära dig"
+
+msgctxt "Site search, static copy"
+msgid "Search is temporarily unavailable"
+msgstr "Sökningen är tillfälligt otillgänglig"
+
+msgctxt "Site search, static copy"
+msgid "You are viewing a previously taken copy of the website and search does not work at the moment. Please try again later."
+msgstr "Du tittar på en tidigare kopia av webbplatsen och sökningen fungerar inte just nu. Försök igen senare."
