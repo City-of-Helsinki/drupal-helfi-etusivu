@@ -93,12 +93,23 @@ final class ThemeHooks {
           'roadwork_archive_url' => NULL,
           'vehicle_removal_section' => NULL,
           'vehicle_removal_archive_url' => NULL,
+          'statistics_district' => NULL,
+          'statistics_section' => NULL,
           'feedback_section' => NULL,
           'feedback_archive_url' => NULL,
           'events_section' => NULL,
           'events_archive_url' => NULL,
         ],
         'template' => 'helsinki-near-you-results-page',
+      ],
+      'helsinki_near_you_statistics_item' => [
+        'variables' => [
+          'icon' => NULL,
+          'value' => NULL,
+          'label' => NULL,
+          'period' => NULL,
+        ],
+        'template' => 'helsinki-near-you-statistics-item',
       ],
       'helsinki_near_you_event_item' => [
         'variables' => [

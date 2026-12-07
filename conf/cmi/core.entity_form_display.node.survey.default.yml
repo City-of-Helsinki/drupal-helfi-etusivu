@@ -60,6 +60,13 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_publish_externally:
+    type: boolean_checkbox
+    weight: 11
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_survey_content_pages:
     type: select2_entity_reference
     weight: 13
@@ -157,14 +164,8 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_publish_externally:
-    type: boolean_checkbox
-    weight: 11
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
 hidden:
+  ai_summary: true
   hide_sidebar_navigation: true
   promote: true
   sticky: true

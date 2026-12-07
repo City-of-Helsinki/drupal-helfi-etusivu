@@ -98,7 +98,7 @@ display:
     display_options:
       fields:
         thumbnail__target_id:
-          label: Miniaturbild
+          label: Vorschaubild
         name:
           label: Name
         uid:

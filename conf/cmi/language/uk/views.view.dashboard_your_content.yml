@@ -47,6 +47,7 @@ display:
             format_custom_true: Опубліковано
           separator: ', '
         changed_at:
+          label: Оновлено
           separator: ', '
         operations:
           label: Операції

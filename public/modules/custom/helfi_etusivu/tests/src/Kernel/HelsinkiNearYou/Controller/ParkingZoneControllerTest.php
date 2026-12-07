@@ -4,16 +4,10 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\helfi_etusivu\Kernel\HelsinkiNearYou\Controller;
 
-use Drupal\helfi_api_base\ServiceMap\DTO\Address;
-use Drupal\helfi_api_base\ServiceMap\DTO\Location;
-use Drupal\helfi_api_base\ServiceMap\DTO\ParkingZone;
-use Drupal\helfi_api_base\ServiceMap\DTO\StreetName;
-use Drupal\helfi_api_base\ServiceMap\ResidentParkingZoneService;
-use Drupal\helfi_api_base\ServiceMap\ResidentParkingZoneServiceInterface;
-use Drupal\helfi_api_base\ServiceMap\ServiceMap;
-use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Controller\ParkingZoneController;
-use Drupal\KernelTests\KernelTestBase;
+use Drupal\Tests\helfi_api_base\Kernel\KernelTestBase;
+use Drupal\Tests\helfi_api_base\Traits\ApiTestTrait;
+use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -27,12 +21,12 @@ use Symfony\Component\HttpFoundation\Request;
 #[RunTestsInSeparateProcesses]
 class ParkingZoneControllerTest extends KernelTestBase {
 
+  use ApiTestTrait;
+
   /**
    * {@inheritdoc}
    */
   protected static $modules = [
-    'helfi_api_base',
-    'diff',
     'helfi_etusivu',
     'system',
   ];
@@ -41,20 +35,31 @@ class ParkingZoneControllerTest extends KernelTestBase {
    * Tests the htmx() callback.
    */
   public function testHtmx(): void {
-    $location = new Location(60.1849, 24.9496, 'Point');
-    $serviceMap = $this->createMock(ServiceMapInterface::class);
-    $serviceMap->method('getAddressData')
-      ->with('Kolmas linja 10')
-      ->willReturn(new Address(StreetName::createFromArray(['fi' => 'Kolmas linja 10']), $location));
-
-    $parkingZoneService = $this->createMock(ResidentParkingZoneServiceInterface::class);
-    $parkingZoneService->expects($this->once())
-      ->method('getParkingZone')
-      ->with($location)
-      ->willReturn(new ParkingZone('Alppiharju'));
-
-    $this->container->set(ServiceMap::class, $serviceMap);
-    $this->container->set(ResidentParkingZoneService::class, $parkingZoneService);
+    $this->setupMockHttpClient([
+      // Address search.
+      new Response(body: (string) json_encode([
+        'results' => [
+          [
+            'name' => ['fi' => 'Kolmas linja 10'],
+            'location' => [
+              'type' => 'Point',
+              'coordinates' => [24.9496, 60.1849],
+            ],
+          ],
+        ],
+      ])),
+      // Resident parking zone.
+      new Response(body: (string) json_encode([
+        'results' => [
+          [
+            'name' => ['fi' => 'Alppiharju'],
+            'boundary' => [
+              'coordinates' => [[[[24.94, 60.18], [24.96, 60.19], [24.95, 60.185]]]],
+            ],
+          ],
+        ],
+      ])),
+    ]);
     $controller = ParkingZoneController::create($this->container);
 
     // Nothing is shown without an address, and the empty response varies by

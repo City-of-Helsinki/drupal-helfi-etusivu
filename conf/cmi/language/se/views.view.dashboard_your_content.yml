@@ -13,6 +13,8 @@ display:
         status:
           settings:
             format_custom_true: Almmuhuvvon
+        changed_at:
+          label: Ođastuvvon
       pager:
         options:
           tags:
