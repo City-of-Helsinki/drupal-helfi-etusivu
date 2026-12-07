@@ -47,14 +47,15 @@ display:
             format_custom_true: Veröffentlicht
           separator: ', '
         changed_at:
+          label: Aktualisiert
           separator: ', '
         operations:
           label: Aktionen
       pager:
         options:
           tags:
-            next: Nächste
-            previous: Vorherige
+            next: Weiter
+            previous: Zurück
             first: Anfang
             last: Ende
           expose:

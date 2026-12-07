@@ -43,6 +43,7 @@ display:
             format_custom_true: 'منتشر شده'
           separator: ', '
         changed_at:
+          label: به‌روز
           separator: ', '
         operations:
           label: عملیات

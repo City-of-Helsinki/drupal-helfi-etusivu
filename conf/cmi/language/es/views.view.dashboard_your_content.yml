@@ -47,6 +47,7 @@ display:
             format_custom_true: Publicado
           separator: ', '
         changed_at:
+          label: Actualizado
           separator: ', '
         operations:
           label: Operaciones
