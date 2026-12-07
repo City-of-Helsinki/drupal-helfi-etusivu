@@ -671,12 +671,6 @@ parameters:
 			path: public/modules/custom/helfi_etusivu/src/Plugin/rest/resource/NewsRssResource.php
 
 		-
-			message: '#^Property Drupal\\helfi_etusivu\\Plugin\\rest\\resource\\NewsRssResource\:\:\$elasticIndex \(string\) does not accept array\|bool\|float\|int\|string\|UnitEnum\|null\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: public/modules/custom/helfi_etusivu/src/Plugin/rest/resource/NewsRssResource.php
-
-		-
 			message: '#^Interface Drupal\\search_api\\Datasource\\DatasourceInterface referenced with incorrect case\: Drupal\\search_api\\Datasource\\DataSourceInterface\.$#'
 			identifier: interface.nameCase
 			count: 2
