@@ -9,7 +9,7 @@ display:
           label: Von
           separator: ', '
         is_custom:
-          label: Benutzerdefiniert
+          label: Individuell
           separator: ', '
         enabled:
           label: Aktiviert
@@ -19,8 +19,8 @@ display:
       pager:
         options:
           tags:
-            next: Nächste
-            previous: Vorherige
+            next: Weiter
+            previous: Zurück
             first: Anfang
             last: Ende
           expose:
@@ -66,7 +66,7 @@ display:
             label: Originalsprache
         is_custom:
           expose:
-            label: Benutzerdefiniert
+            label: Individuell
         enabled:
           expose:
             label: Aktiviert

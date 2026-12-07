@@ -1,13 +1,13 @@
 content:
   field_content:
     settings:
-      title: Seitenabschnitt
+      title: Absatz
       title_plural: Seitenabschnitte
   field_hero:
     settings:
-      title: Seitenabschnitt
+      title: Absatz
       title_plural: Seitenabschnitte
   field_lower_content:
     settings:
-      title: Seitenabschnitt
+      title: Absatz
       title_plural: Seitenabschnitte

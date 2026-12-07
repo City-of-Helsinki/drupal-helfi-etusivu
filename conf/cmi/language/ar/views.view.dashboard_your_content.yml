@@ -41,6 +41,7 @@ display:
             format_custom_true: منشور
           separator: ', '
         changed_at:
+          label: 'تم التحديث'
           separator: ', '
         operations:
           label: عمليات

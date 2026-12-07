@@ -47,6 +47,7 @@ display:
             format_custom_true: 已发布
           separator: ', '
         changed_at:
+          label: 已更新
           separator: ', '
         operations:
           label: 操作

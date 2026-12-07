@@ -47,6 +47,7 @@ display:
             format_custom_true: Avaldatud
           separator: ', '
         changed_at:
+          label: Uuendatud
           separator: ', '
         operations:
           label: Toimingud

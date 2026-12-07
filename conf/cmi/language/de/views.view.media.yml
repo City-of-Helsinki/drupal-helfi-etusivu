@@ -9,7 +9,7 @@ display:
         media_bulk_form:
           action_title: Aktion
         thumbnail__target_id:
-          label: Miniaturbild
+          label: Vorschaubild
           separator: ', '
         name:
           label: Medienname

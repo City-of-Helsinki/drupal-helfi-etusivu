@@ -47,6 +47,7 @@ display:
             format_custom_true: Publié
           separator: ', '
         changed_at:
+          label: 'Mis à jour'
           separator: ', '
         operations:
           label: Actions
