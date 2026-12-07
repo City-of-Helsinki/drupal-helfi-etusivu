@@ -4721,16 +4721,16 @@
         },
         {
             "name": "drupal/hdbt",
-            "version": "6.23.10",
+            "version": "6.23.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-hdbt.git",
-                "reference": "448177b78418472a36a08c3777ae0f73e4840ad8"
+                "reference": "dea119216bc84e4870bcd0347c3574bdd48cb154"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt/zipball/448177b78418472a36a08c3777ae0f73e4840ad8",
-                "reference": "448177b78418472a36a08c3777ae0f73e4840ad8",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt/zipball/dea119216bc84e4870bcd0347c3574bdd48cb154",
+                "reference": "dea119216bc84e4870bcd0347c3574bdd48cb154",
                 "shasum": ""
             },
             "require": {
@@ -4749,11 +4749,11 @@
                 "Drupal"
             ],
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-hdbt/tree/6.23.10",
+                "source": "https://github.com/City-of-Helsinki/drupal-hdbt/tree/6.23.11",
                 "issues": "https://github.com/City-of-Helsinki/drupal-hdbt/issues"
             },
-            "time": "2026-12-07T12:06:36+00:00",
-            "published-time": "2026-12-07T12:15:14+00:00"
+            "time": "2026-12-07T12:56:54+00:00",
+            "published-time": "2026-12-07T13:27:05+00:00"
         },
         {
             "name": "drupal/hdbt_admin",
@@ -4845,16 +4845,16 @@
         },
         {
             "name": "drupal/helfi_api_base",
-            "version": "2.10.2",
+            "version": "2.10.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-module-helfi-api-base.git",
-                "reference": "b21f067f9bca179458c657e4a89234457149096d"
+                "reference": "fa15fe62da1fdf7524070b91b05faa7fc923144c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-module-helfi-api-base/zipball/b21f067f9bca179458c657e4a89234457149096d",
-                "reference": "b21f067f9bca179458c657e4a89234457149096d",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-module-helfi-api-base/zipball/fa15fe62da1fdf7524070b91b05faa7fc923144c",
+                "reference": "fa15fe62da1fdf7524070b91b05faa7fc923144c",
                 "shasum": ""
             },
             "require": {
@@ -4898,11 +4898,11 @@
             ],
             "description": "Helfi - API Base",
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-module-helfi-api-base/tree/2.10.2",
+                "source": "https://github.com/City-of-Helsinki/drupal-module-helfi-api-base/tree/2.10.3",
                 "issues": "https://github.com/City-of-Helsinki/drupal-module-helfi-api-base/issues"
             },
-            "time": "2026-12-04T10:58:28+00:00",
-            "published-time": "2026-12-04T10:59:00+00:00"
+            "time": "2026-12-07T14:01:21+00:00",
+            "published-time": "2026-12-07T14:02:27+00:00"
         },
         {
             "name": "drupal/helfi_azure_fs",
