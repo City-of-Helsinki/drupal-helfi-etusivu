@@ -402,7 +402,7 @@ function helfi_etusivu_page_attachments(array &$page): void {
 function helfi_etusivu_js_settings_alter(array &$settings): void {
   $route = \Drupal::routeMatch()->getRouteName();
 
-  // Treat helsinki-near-you routes like other core sites in regard to Matomo. 
+  // Treat helsinki-near-you routes like other core sites in regard to Matomo.
   // hdbt/matomo.js adds both frontpage's code and matomo_site_id if that is
   // different from frontpage's matomo_site_id. So altering id will make script
   // add both codes. Note: only helsinki-near-you routes are enumerated, so we
