@@ -216,4 +216,8 @@ html:has(#static-copy-timestamp) {
   .site-search .component--react-search {
     display: none;
   }
+
+  .is-front .hero--with-search .helfi-search__form {
+    display: none;
+  }
 }
