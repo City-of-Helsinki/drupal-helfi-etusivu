@@ -1,4 +1,21 @@
 <div class="site-search components components--computed">
+  {# Shown only on static site copy, hidden via css normally. #}
+  <div class="site-search__static-copy-notice">
+    {% embed '@hdbt/component/announcement.twig' with {
+      announcement_type: 'attention',
+      title: 'Search is temporarily unavailable'|t({}, {'context': 'Site search, static copy'}),
+      hide_close_button: true,
+    } %}
+      {% block announcement_content %}
+        <p>
+          {% trans with {'context': 'Site search, static copy'} %}
+            You are viewing a previously taken copy of the website and search does not work at the moment. Please try again later.
+          {% endtrans %}
+        </p>
+      {% endblock %}
+    {% endembed %}
+  </div>
+
   <div id="helfi-etusivu-site-search" class="component component--react-search component--react-search--no-bg">
     <div class="component__container">
       <noscript class="js-remove">
