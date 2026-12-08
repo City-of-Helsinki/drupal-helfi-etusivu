@@ -1,6 +1,5 @@
 config_rewrite:
   replace: ['seo_title_bundles']
-enable_tone_check: true
 seo_title_bundles:
   - page
   - news_article
