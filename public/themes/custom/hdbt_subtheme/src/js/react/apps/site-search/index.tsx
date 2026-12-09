@@ -9,7 +9,10 @@ initSentry();
 
 const rootElement: HTMLElement | null = document.getElementById(AppSettings.ROOT_ID);
 
-if (rootElement) {
+// Detect if site is in static copy mode. Don't render app if we are.
+const isStaticCopy = document.getElementById('static-copy-timestamp') !== null;
+
+if (rootElement && !isStaticCopy) {
   createRoot(rootElement).render(
     <React.StrictMode>
       <Suspense fallback={<GhostList count={5} />}>

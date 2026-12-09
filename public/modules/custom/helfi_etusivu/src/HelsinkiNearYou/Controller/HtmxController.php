@@ -9,6 +9,7 @@ use Drupal\Core\DependencyInjection\AutowireTrait;
 use Drupal\Core\Form\FormBuilderInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\helfi_api_base\ServiceMap\DTO\Address;
+use Drupal\helfi_api_base\ServiceMap\ServiceMapException;
 use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -35,13 +36,20 @@ abstract class HtmxController extends ControllerBase {
    *   The request.
    *
    * @return \Drupal\helfi_api_base\ServiceMap\DTO\Address|null
-   *   The address or NULL.
+   *   The address, or NULL when it is missing or cannot be resolved.
    */
   protected function getAddressForQuery(Request $request): ?Address {
     if (!$address = $request->query->get('home_address')) {
       return NULL;
     }
-    return $this->serviceMap->getAddressData(urldecode($address));
+
+    try {
+      return $this->serviceMap->search(urldecode($address))[0] ?? NULL;
+    }
+    // The results page reports the failures, so the fragments render empty.
+    catch (ServiceMapException) {
+      return NULL;
+    }
   }
 
   /**

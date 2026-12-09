@@ -1,5 +1,6 @@
 parameters:
   helfi_etusivu.news_rss_elastic_index: 'news'
+  helfi_etusivu.statistics_request_timeout: 15
 services:
   _defaults:
     autowire: true
@@ -15,6 +16,13 @@ services:
       - { name: helfi_platform_config.liftup_image_builder }
 
   Drupal\helfi_etusivu\Language\AltLanguageFallbacks: ~
+
+  Drupal\helfi_etusivu\HelsinkiNearYou\LandingPageImages: ~
+
+  helfi_etusivu.media_library.opener.helsinki_near_you_images:
+    class: Drupal\helfi_etusivu\HelsinkiNearYou\LandingPageImagesMediaLibraryOpener
+    tags:
+      - { name: media_library.opener }
 
   # Roadwork data services
   Drupal\helfi_etusivu\HelsinkiNearYou\CoordinateConversionService: ~
@@ -40,7 +48,18 @@ services:
     tags:
       - { name: breadcrumb_builder, priority: 1004 }
 
+  # Neighbourhood statistics services.
+  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\JsonClient: ~
+
+  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsClient: ~
+  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsClientInterface: '@Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsClient'
+
+  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\StatisticsService: ~
+  Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\LazyBuilder: ~
+
   Drupal\helfi_etusivu\EventSubscriber\ElasticsearchEventSubscriber: ~
+  Drupal\helfi_etusivu\EventSubscriber\HakuvahtiSubscriptionSubscriber: ~
+  Drupal\helfi_etusivu\Hakuvahti\NewsSearchDescriptionBuilder: ~
 
   Drupal\helfi_etusivu\HelsinkiNearYou\Feedback\Client: ~
   Drupal\helfi_etusivu\HelsinkiNearYou\Feedback\LazyBuilder: ~
@@ -49,6 +68,7 @@ services:
   Drupal\helfi_etusivu\HelsinkiNearYou\LinkedEvents\LazyBuilder: ~
 
   Drupal\helfi_etusivu\HelsinkiNearYou\ParkingZone\LazyBuilder: ~
+  Drupal\helfi_etusivu\HelsinkiNearYou\ParkingZone\ResidentParkingPrice: ~
 
   Drupal\helfi_etusivu\Search\PromotionLinkChecker:
     arguments:
@@ -62,4 +82,3 @@ services:
   Drupal\helfi_etusivu\NewsRss\RssNormalizer:
     tags:
       - { name: normalizer, priority: 10 }
-

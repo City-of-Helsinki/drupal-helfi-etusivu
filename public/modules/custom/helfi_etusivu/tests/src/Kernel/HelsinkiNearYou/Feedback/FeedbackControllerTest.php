@@ -10,15 +10,17 @@ use Drupal\helfi_api_base\ServiceMap\DTO\Address;
 use Drupal\helfi_api_base\ServiceMap\DTO\Location;
 use Drupal\helfi_api_base\ServiceMap\DTO\StreetName;
 use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
-use Drupal\KernelTests\KernelTestBase;
+use Drupal\Tests\helfi_api_base\Kernel\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Tests feedback controller.
- *
- * @group helfi_etusivu
  */
+#[RunTestsInSeparateProcesses]
+#[Group('helfi_etusivu')]
 class FeedbackControllerTest extends KernelTestBase {
 
   use ProphecyTrait;
@@ -27,10 +29,7 @@ class FeedbackControllerTest extends KernelTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
-    'helfi_api_base',
-    'diff',
     'helfi_etusivu',
-    'big_pipe',
     'system',
   ];
 
@@ -57,13 +56,13 @@ class FeedbackControllerTest extends KernelTestBase {
     ]);
 
     $serviceMapMock = $this->prophesize(ServiceMapInterface::class);
-    $serviceMapMock->getAddressData('Kotikatu 1')
-      ->willReturn(
+    $serviceMapMock->search('Kotikatu 1')
+      ->willReturn([
         new Address(
           StreetName::createFromArray(['fi' => 'Kotikatu 1']),
           new Location(60.171, 24.934, 'Point'),
         ),
-      );
+      ]);
     $this->container->set(ServiceMapInterface::class, $serviceMapMock->reveal());
     $response = FeedbackController::create($this->container)->content($mockRequest);
 
