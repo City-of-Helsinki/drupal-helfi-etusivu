@@ -74,6 +74,7 @@ class HakuvahtiSubscriptionSubscriberTest extends KernelTestBase {
 
     $this->installEntitySchema('user');
     $this->installSchema('user', ['users_data']);
+    $this->installConfig(['user']);
     $this->installEntitySchema('taxonomy_term');
 
     Vocabulary::create(['vid' => 'news_tags', 'name' => 'news_tags'])->save();
