@@ -7,6 +7,7 @@ namespace Drupal\helfi_etusivu\HelsinkiNearYou\Routing;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Controller\EventsController;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Controller\FeedbackController;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Controller\RoadworksController;
+use Drupal\helfi_etusivu\HelsinkiNearYou\Controller\StatisticsController;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Controller\VehicleRemovalController;
 use Symfony\Component\Routing\Route;
 
@@ -31,6 +32,7 @@ final class RouteProvider {
     // Simple htmx-controller, no search page.
     $htmxOnly = [
       'vehicle_removal' => VehicleRemovalController::class,
+      'statistics' => StatisticsController::class,
     ];
 
     $routes = [];
