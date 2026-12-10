@@ -8,7 +8,6 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-use Drupal\Core\Utility\Error;
 use Drupal\external_entities\Entity\Query\External\Query;
 use Drupal\helfi_api_base\Environment\ActiveServiceTrait;
 use Drupal\helfi_api_base\Environment\EnvironmentResolverInterface;
@@ -20,9 +19,6 @@ use Drupal\helfi_api_base\ServiceMap\ServiceMapInterface;
 use Drupal\helfi_paragraphs_news_list\Entity\ExternalEntity\Term;
 use Drupal\helfi_etusivu\HelsinkiNearYou\RoadworkData\RoadworkDataServiceInterface;
 use Drupal\helfi_etusivu\HelsinkiNearYou\Statistics\DTO\District;
-use GuzzleHttp\Exception\ConnectException;
-use Psr\Log\LoggerInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -39,8 +35,6 @@ final class ResultsController extends ControllerBase {
     private readonly RoadworkDataServiceInterface $roadworkDataService,
     LanguageManagerInterface $languageManager,
     protected readonly EnvironmentResolverInterface $environmentResolver,
-    #[Autowire(service: 'logger.channel.helfi_etusivu')]
-    private readonly LoggerInterface $logger,
   ) {
     $this->languageManager = $languageManager;
   }
@@ -67,13 +61,9 @@ final class ResultsController extends ControllerBase {
         return $this->redirect('helfi_etusivu.helsinki_near_you');
       }
     }
-    catch (ServiceMapException $e) {
-      // Don't log the connection errors, like timeouts. The API is expected
-      // to be slow or unavailable at times.
-      if (!$e->getPrevious() instanceof ConnectException) {
-        Error::logException($this->logger, $e);
-      }
-
+    // The address is user input and the API is expected to be slow or
+    // unavailable at times, so the failures are not logged.
+    catch (ServiceMapException) {
       return $this->redirect('helfi_etusivu.helsinki_near_you');
     }
 
@@ -158,11 +148,9 @@ final class ResultsController extends ControllerBase {
     try {
       $divisions = $this->serviceMap->getDivisions($location, ['statistical_district', 'sub_district']);
     }
-    catch (ServiceMapException $e) {
-      if (!$e->getPrevious() instanceof ConnectException) {
-        Error::logException($this->logger, $e);
-      }
-
+    // The API is expected to be slow or unavailable at times, so the failures
+    // are not logged.
+    catch (ServiceMapException) {
       return;
     }
 
