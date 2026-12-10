@@ -61,8 +61,6 @@ final class ResultsController extends ControllerBase {
         return $this->redirect('helfi_etusivu.helsinki_near_you');
       }
     }
-    // The address is user input and the API is expected to be slow or
-    // unavailable at times, so the failures are not logged.
     catch (ServiceMapException) {
       return $this->redirect('helfi_etusivu.helsinki_near_you');
     }
@@ -148,8 +146,6 @@ final class ResultsController extends ControllerBase {
     try {
       $divisions = $this->serviceMap->getDivisions($location, ['statistical_district', 'sub_district']);
     }
-    // The API is expected to be slow or unavailable at times, so the failures
-    // are not logged.
     catch (ServiceMapException) {
       return;
     }
