@@ -73,8 +73,6 @@ final readonly class LazyBuilder implements TrustedCallbackInterface {
     try {
       $zone = $this->residentParkingZoneService->getParkingZone($address->location);
     }
-    // The API is expected to be slow or unavailable at times, so the failures
-    // are not logged.
     catch (ServiceMapException) {
       return $build + ['#has_error' => TRUE];
     }
