@@ -72,6 +72,7 @@ display:
           label: 'Реєстрація модуля'
         count:
           label: 'Підрахунок використань'
+          format_plural_string: !!binary MQNAY291bnQ=
       pager:
         options:
           tags:
