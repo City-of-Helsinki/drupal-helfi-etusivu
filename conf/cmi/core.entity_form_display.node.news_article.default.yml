@@ -21,7 +21,7 @@ dependencies:
     - field_group
     - hdbt_admin_tools
     - helfi_ai
-    - helfi_etusivu
+    - helfi_platform_config
     - helfi_recommendations
     - media_library
     - paragraphs

@@ -2,6 +2,8 @@ uuid: bb5f3754-4d2a-4d17-a584-8b65c9cfa578
 langcode: en
 status: true
 dependencies:
+  config:
+    - system.menu.admin
   module:
     - helfi_etusivu
     - link
@@ -681,6 +683,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''
