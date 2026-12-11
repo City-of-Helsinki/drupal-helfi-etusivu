@@ -2725,16 +2725,16 @@
         },
         {
             "name": "drupal/core",
-            "version": "11.4.14",
+            "version": "11.5.0-rc1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drupal/core.git",
-                "reference": "898cfdbbe6cc58c108d9f90fd3c0e8c3cb70dcf5"
+                "reference": "d0867579a56d4118c13af77910a4621d5488ea5a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/drupal/core/zipball/898cfdbbe6cc58c108d9f90fd3c0e8c3cb70dcf5",
-                "reference": "898cfdbbe6cc58c108d9f90fd3c0e8c3cb70dcf5",
+                "url": "https://api.github.com/repos/drupal/core/zipball/d0867579a56d4118c13af77910a4621d5488ea5a",
+                "reference": "d0867579a56d4118c13af77910a4621d5488ea5a",
                 "shasum": ""
             },
             "require": {
@@ -2758,8 +2758,8 @@
                 "ext-tokenizer": "*",
                 "ext-xml": "*",
                 "ext-zlib": "*",
-                "guzzlehttp/guzzle": "^7.10",
-                "guzzlehttp/psr7": "^2.8.0",
+                "guzzlehttp/guzzle": "^7.15.2 || ^8.0.1",
+                "guzzlehttp/psr7": "^2.13 || ^3.0",
                 "justinrainbow/json-schema": "^5.2 || ^6.5.2",
                 "masterminds/html5": "^2.12.0",
                 "mck89/peast": "^1.17.4",
@@ -2785,12 +2785,12 @@
                 "symfony/process": "^7.4.5",
                 "symfony/psr-http-message-bridge": "^7.4",
                 "symfony/routing": "^7.4.13",
-                "symfony/runtime": "^7.4",
+                "symfony/runtime": "^7.4.12",
                 "symfony/serializer": "^7.4",
                 "symfony/validator": "^7.4",
                 "symfony/yaml": "^7.4.12",
                 "twig/html-extra": "^3.23",
-                "twig/twig": "^3.28.0"
+                "twig/twig": "^3.31.1"
             },
             "conflict": {
                 "dealerdirect/phpcodesniffer-composer-installer": "1.1.0",
@@ -2907,7 +2907,7 @@
             ],
             "description": "Drupal is an open source content management platform powering millions of websites and applications.",
             "support": {
-                "source": "https://github.com/drupal/core/tree/11.4.14"
+                "source": "https://github.com/drupal/core/tree/11.5.0-rc1"
             },
             "funding": [
                 {
@@ -2915,21 +2915,21 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-11-25T16:43:05+00:00",
-            "published-time": "2026-11-25T17:04:21+00:00"
+            "time": "2026-12-03T20:55:57+00:00",
+            "published-time": "2026-12-03T21:30:09+00:00"
         },
         {
             "name": "drupal/core-composer-scaffold",
-            "version": "11.4.14",
+            "version": "11.5.0-rc1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drupal/core-composer-scaffold.git",
-                "reference": "678f9ecb912958ebb046d6f9122b84a0cc6401ff"
+                "reference": "c897b5b00ffabe21b03ddb2339de2523b15fb7ef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/drupal/core-composer-scaffold/zipball/678f9ecb912958ebb046d6f9122b84a0cc6401ff",
-                "reference": "678f9ecb912958ebb046d6f9122b84a0cc6401ff",
+                "url": "https://api.github.com/repos/drupal/core-composer-scaffold/zipball/c897b5b00ffabe21b03ddb2339de2523b15fb7ef",
+                "reference": "c897b5b00ffabe21b03ddb2339de2523b15fb7ef",
                 "shasum": ""
             },
             "require": {
@@ -2964,10 +2964,10 @@
                 "drupal"
             ],
             "support": {
-                "source": "https://github.com/drupal/core-composer-scaffold/tree/11.4.14"
+                "source": "https://github.com/drupal/core-composer-scaffold/tree/11.5.0-rc1"
             },
-            "time": "2026-07-09T23:23:24+00:00",
-            "published-time": "2026-11-25T17:05:31+00:00"
+            "time": "2026-07-09T23:23:20+00:00",
+            "published-time": "2026-12-03T21:31:21+00:00"
         },
         {
             "name": "drupal/crop",
@@ -4766,16 +4766,16 @@
         },
         {
             "name": "drupal/hdbt_admin",
-            "version": "3.7.3",
+            "version": "3.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-hdbt-admin.git",
-                "reference": "43dc41149e5eb78873e41596251a1eae438b269e"
+                "reference": "7b80c2668f1a85fc81cc919fea565c1295d80081"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt-admin/zipball/43dc41149e5eb78873e41596251a1eae438b269e",
-                "reference": "43dc41149e5eb78873e41596251a1eae438b269e",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt-admin/zipball/7b80c2668f1a85fc81cc919fea565c1295d80081",
+                "reference": "7b80c2668f1a85fc81cc919fea565c1295d80081",
                 "shasum": ""
             },
             "require": {
@@ -4795,11 +4795,11 @@
                 "Drupal"
             ],
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-hdbt-admin/tree/3.7.3",
+                "source": "https://github.com/City-of-Helsinki/drupal-hdbt-admin/tree/3.8.0",
                 "issues": "https://github.com/City-of-Helsinki/drupal-hdbt-admin/issues"
             },
-            "time": "2026-12-04T10:40:23+00:00",
-            "published-time": "2026-12-04T10:43:12+00:00"
+            "time": "2026-12-11T05:20:19+00:00",
+            "published-time": "2026-12-11T05:20:55+00:00"
         },
         {
             "name": "drupal/health_check",
@@ -5107,16 +5107,16 @@
         },
         {
             "name": "drupal/helfi_platform_config",
-            "version": "5.6.16",
+            "version": "5.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config.git",
-                "reference": "bc7f512366d43e07619302765935d4c8c8e3acc9"
+                "reference": "0f0c97a2dcfbab5058e8251ae6e8667d71eb3fcd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-helfi-platform-config/zipball/bc7f512366d43e07619302765935d4c8c8e3acc9",
-                "reference": "bc7f512366d43e07619302765935d4c8c8e3acc9",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-helfi-platform-config/zipball/0f0c97a2dcfbab5058e8251ae6e8667d71eb3fcd",
+                "reference": "0f0c97a2dcfbab5058e8251ae6e8667d71eb3fcd",
                 "shasum": ""
             },
             "require": {
@@ -5127,8 +5127,8 @@
                 "drupal/config_ignore": "^3.0",
                 "drupal/config_rewrite": "^1.4",
                 "drupal/content_lock": "^3.0",
-                "drupal/core": "~11.4",
-                "drupal/core-composer-scaffold": "~11.4",
+                "drupal/core": "~11.5",
+                "drupal/core-composer-scaffold": "~11.5",
                 "drupal/crop": "^2.1",
                 "drupal/csp": "^2.2",
                 "drupal/csp_log": "^1.0",
@@ -5190,7 +5190,7 @@
                 "symfony/property-access": "^7.3"
             },
             "conflict": {
-                "drupal/core": "<11.4.0",
+                "drupal/core": "<11.5.0",
                 "drupal/external_entities": "<3.1",
                 "drush/drush": "<13.7"
             },
@@ -5253,11 +5253,11 @@
             ],
             "description": "HELfi platform config",
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/tree/5.6.16",
+                "source": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/tree/5.7.0",
                 "issues": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/issues"
             },
-            "time": "2026-12-09T06:45:52+00:00",
-            "published-time": "2026-12-09T09:18:50+00:00"
+            "time": "2026-12-11T07:08:16+00:00",
+            "published-time": "2026-12-11T07:18:37+00:00"
         },
         {
             "name": "drupal/helfi_proxy",
@@ -7379,6 +7379,10 @@
             ],
             "description": "Provides a generic external cache invalidation API and queue service.",
             "homepage": "https://www.drupal.org/project/purge",
+            "keywords": [
+                "Actively maintained",
+                "Performance"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/purge"
             },
@@ -8152,7 +8156,7 @@
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/search_api.git",
-                "reference": "d12190ff75904c56b33b4de51ea3c01b0265ea07"
+                "reference": "347c04eebd6559e1801f5281a83fad97361856f6"
             },
             "require": {
                 "drupal/core": "^10.3 || ^11 || ^12"
@@ -8179,8 +8183,8 @@
                     "dev-8.x-1.x": "1.x-dev"
                 },
                 "drupal": {
-                    "version": "8.x-1.44+1-dev",
-                    "datestamp": "1796852587",
+                    "version": "8.x-1.44+2-dev",
+                    "datestamp": "1796922808",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Dev releases are not covered by Drupal security advisories."
@@ -8790,6 +8794,10 @@
             ],
             "description": "Pluggable provider of two factor authentication for Drupal",
             "homepage": "https://www.drupal.org/project/tfa",
+            "keywords": [
+                "Access control",
+                "Actively maintained"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/tfa"
             },
@@ -10134,16 +10142,16 @@
         },
         {
             "name": "firebase/php-jwt",
-            "version": "v7.2.2",
+            "version": "v7.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/php-jwt.git",
-                "reference": "99efeb17d6def8c0295777f2d45b07ff4fdb4e40"
+                "reference": "ecdd27ef66427d8c2e9f143d034a0cb8618e4612"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/99efeb17d6def8c0295777f2d45b07ff4fdb4e40",
-                "reference": "99efeb17d6def8c0295777f2d45b07ff4fdb4e40",
+                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/ecdd27ef66427d8c2e9f143d034a0cb8618e4612",
+                "reference": "ecdd27ef66427d8c2e9f143d034a0cb8618e4612",
                 "shasum": ""
             },
             "require": {
@@ -10202,10 +10210,10 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/php-jwt/issues",
-                "source": "https://github.com/googleapis/php-jwt/tree/v7.2.2"
+                "source": "https://github.com/googleapis/php-jwt/tree/v7.2.3"
             },
-            "time": "2026-11-17T00:25:19+00:00",
-            "published-time": "2026-11-17T19:16:00+00:00"
+            "time": "2026-12-07T23:48:04+00:00",
+            "published-time": "2026-12-08T00:02:18+00:00"
         },
         {
             "name": "galbar/jsonpath",
