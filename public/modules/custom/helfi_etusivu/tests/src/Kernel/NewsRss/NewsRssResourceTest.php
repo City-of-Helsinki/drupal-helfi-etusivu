@@ -353,6 +353,11 @@ class NewsRssResourceTest extends EtusivuElasticTestBase {
       [['page' => 'abc'], 400, NULL],
       [['page' => '1.5'], 400, NULL],
       [['topic' => [[103]]], 400, NULL],
+      // Filters only accept term IDs.
+      [['topic' => ['ukraine']], 400, NULL],
+      [['topic' => 'ukraine'], 400, NULL],
+      [['neighbourhoods' => ['1.5']], 400, NULL],
+      [['groups' => ['-1']], 400, NULL],
     ];
 
     foreach ($expected as [$parameters, $status, $count]) {
