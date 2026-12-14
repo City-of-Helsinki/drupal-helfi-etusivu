@@ -24,7 +24,7 @@ enum ServiceMapLink {
    *   Link param.
    */
   public function link(): string {
-    return match($this) {
+    return match ($this) {
       ServiceMapLink::RoadworkEvents => 'eDAB7W',
       ServiceMapLink::CityBikeStationsStands => 'eRqwiU',
       ServiceMapLink::StreetParkProjects => '0cTCP5S',
@@ -69,7 +69,7 @@ enum ServiceMapLink {
    *   The address label corresponding to the service map link.
    */
   public function getAddressLabel(string $address) : TranslatableMarkup {
-    return match($this) {
+    return match ($this) {
       ServiceMapLink::RoadworkEvents => new TranslatableMarkup('Street works and events near the address @address', ['@address' => $address], ['context' => 'Helsinki near you address label']),
       ServiceMapLink::CityBikeStationsStands => new TranslatableMarkup('City bike stations and bicycle racks near the address @address', ['@address' => $address], ['context' => 'Helsinki near you address label']),
       ServiceMapLink::StreetParkProjects => new TranslatableMarkup('Street and park work near the address @address', ['@address' => $address], ['context' => 'Helsinki near you address label']),

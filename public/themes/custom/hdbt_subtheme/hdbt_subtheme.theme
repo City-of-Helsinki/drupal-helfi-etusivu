@@ -111,7 +111,7 @@ function hdbt_subtheme_preprocess_paragraph(array &$variables) {
     ->toString(TRUE)->getGeneratedUrl();
 
   if ($paragraph_type == 'current') {
-    $illustration = match($paragraph->get('field_seasons')->value) {
+    $illustration = match ($paragraph->get('field_seasons')->value) {
       'spring' => [
         'url' => $path . 'spring.svg',
         'photographer' => 'Lille Santanen',
