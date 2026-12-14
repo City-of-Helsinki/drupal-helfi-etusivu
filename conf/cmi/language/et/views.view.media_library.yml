@@ -70,6 +70,9 @@ display:
         edit_media:
           text: Muuda
         delete_media:
+          alter:
+            text: 'Kustuta {{ name }}'
+            alt: 'Kustuta {{ name }}'
           text: Kustuta
   widget:
     display_title: Vidin
