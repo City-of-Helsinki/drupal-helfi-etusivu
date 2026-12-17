@@ -1,3 +1,5 @@
 parameters:
   helfi_api_base.restricted_roles:
     - 'menu_api'
+  helfi_search.vectorized_entity_types:
+    - { entity_type: 'node', bundles: ['page', 'landing_page', 'news_item', 'news_article'] }
