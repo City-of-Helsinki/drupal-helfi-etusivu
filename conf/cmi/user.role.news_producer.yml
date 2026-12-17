@@ -14,6 +14,7 @@ dependencies:
     - editoria11y
     - file
     - filter
+    - helfi_ai
     - media
     - node
     - paragraphs
@@ -79,6 +80,8 @@ permissions:
   - 'translate news_article node'
   - 'translate news_item node'
   - 'update media'
+  - 'use helfi ai summary'
+  - 'use helfi ai title suggestion'
   - 'use text format full_html'
   - 'use text format minimal'
   - 'view all media revisions'
