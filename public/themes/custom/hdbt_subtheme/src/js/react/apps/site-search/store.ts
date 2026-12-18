@@ -2,11 +2,30 @@ import { atom, type Getter } from 'jotai';
 
 declare const ELASTIC_DEV_URL: string | undefined;
 
-const params = new URLSearchParams(window.location.search);
-const initialQuery = params.get('s') ?? '';
-const initialBundles = params.get('bundles')?.split(',').filter(Boolean) ?? [];
-const parsedPage = Number(params.get('page'));
-const initialPage = Number.isFinite(parsedPage) && parsedPage >= 1 ? Math.floor(parsedPage) : 1;
+export type UrlState = {
+  query: string;
+  bundles: string[];
+  page: number;
+};
+
+/**
+ * Parse the search state from URL search params.
+ */
+export const parseUrlState = (params: URLSearchParams): UrlState => {
+  const parsedPage = Number(params.get('page'));
+
+  return {
+    query: params.get('s') ?? '',
+    bundles: params.get('bundles')?.split(',').filter(Boolean) ?? [],
+    page: Number.isFinite(parsedPage) && parsedPage >= 1 ? Math.floor(parsedPage) : 1,
+  };
+};
+
+const {
+  query: initialQuery,
+  bundles: initialBundles,
+  page: initialPage,
+} = parseUrlState(new URLSearchParams(window.location.search));
 
 export const stagedQueryAtom = atom<string>(initialQuery);
 export const queryAtom = atom<string>(initialQuery);
@@ -129,6 +148,22 @@ export const setPageAtom = atom(null, (_get, set, page: number) => {
   clamped > 1 ? newUrl.searchParams.set('page', String(clamped)) : newUrl.searchParams.delete('page');
 
   window.history.pushState({}, '', newUrl);
+});
+
+export const syncFromUrlAtom = atom(null, (get, set, params: URLSearchParams) => {
+  const { query, bundles, page } = parseUrlState(params);
+
+  // Search input keeps its own state, so remount it when the query changes.
+  if (get(stagedQueryAtom) !== query) {
+    set(queryResetCountAtom, (count) => count + 1);
+  }
+
+  set(stagedQueryAtom, query);
+  set(queryAtom, query);
+  set(stagedBundlesAtom, bundles);
+  set(committedBundlesAtom, bundles);
+  set(pageAtom, page);
+  set(selectionFocusAtom, null);
 });
 
 /**
