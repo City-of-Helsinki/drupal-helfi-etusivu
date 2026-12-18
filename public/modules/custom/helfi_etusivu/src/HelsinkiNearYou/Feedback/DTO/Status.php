@@ -22,7 +22,7 @@ enum Status: string {
    *   The status label.
    */
   public function label() : TranslatableMarkup {
-    return match($this) {
+    return match ($this) {
       self::Ready => new TranslatableMarkup('Ready', [], ['context' => 'Helsinki near you status label']),
       self::Processing => new TranslatableMarkup('Processing', [], ['context' => 'Helsinki near you status label']),
       self::Unknown => new TranslatableMarkup('Unknown', [], ['context' => 'Helsinki near you status label']),

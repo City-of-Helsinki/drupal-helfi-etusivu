@@ -7,12 +7,10 @@ namespace Drupal\helfi_etusivu\HelsinkiNearYou\ParkingZone;
 use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-use Drupal\Core\Utility\Error;
 use Drupal\helfi_api_base\ServiceMap\DTO\Address;
 use Drupal\helfi_api_base\ServiceMap\DTO\ParkingZone;
 use Drupal\helfi_api_base\ServiceMap\ResidentParkingZoneServiceInterface;
-use Psr\Log\LoggerInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Drupal\helfi_api_base\ServiceMap\ServiceMapException;
 
 /**
  * A lazy builder for resident parking zone block.
@@ -38,8 +36,6 @@ final readonly class LazyBuilder implements TrustedCallbackInterface {
   public function __construct(
     private ResidentParkingZoneServiceInterface $residentParkingZoneService,
     private ResidentParkingPrice $residentParkingPrice,
-    #[Autowire(service: 'logger.channel.helfi_etusivu')]
-    private LoggerInterface $logger,
   ) {
   }
 
@@ -77,8 +73,7 @@ final readonly class LazyBuilder implements TrustedCallbackInterface {
     try {
       $zone = $this->residentParkingZoneService->getParkingZone($address->location);
     }
-    catch (\Exception $e) {
-      Error::logException($this->logger, $e);
+    catch (ServiceMapException) {
       return $build + ['#has_error' => TRUE];
     }
 

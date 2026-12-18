@@ -31,7 +31,7 @@ enum RouteInformationEnum {
    *   The translated title.
    */
   public function getTitle(array $arguments) : TranslatableMarkup {
-    return match($this) {
+    return match ($this) {
       self::LandingPage => new TranslatableMarkup('Helsinki near you', [], ['context' => 'Helsinki near you']),
       self::Results => new TranslatableMarkup('Helsinki near you: @address', $arguments, ['context' => 'Helsinki near you']),
       self::Feedback  => new TranslatableMarkup('Feedback related to your neighbourhood', [], ['context' => 'Helsinki near you']),
@@ -48,7 +48,7 @@ enum RouteInformationEnum {
    *   The translated description.
    */
   public function getDescription() : TranslatableMarkup {
-    return match($this) {
+    return match ($this) {
       self::LandingPage => new TranslatableMarkup('Discover city services, events and news near you. Start by entering your street address.', [], ['context' => 'Helsinki near you']),
       self::Results => new TranslatableMarkup('Discover city services, events and news near you.', [], ['context' => 'Helsinki near you']),
       self::Feedback => new TranslatableMarkup('Browse feedback and fault reports that have been sent to the City of Helsinki from near you.', [], ['context' => 'Helsinki near you']),
@@ -62,7 +62,7 @@ enum RouteInformationEnum {
    * Returns the hero description render array.
    */
   public function getHeroDescription(): TranslatableMarkup|array {
-    return match($this) {
+    return match ($this) {
       self::Results => array_merge(
         Link::createFromRoute(new TranslatableMarkup('Edit address', [], ['context' => 'Helsinki near you']), 'helfi_etusivu.helsinki_near_you')->toRenderable(),
         [
@@ -89,7 +89,7 @@ enum RouteInformationEnum {
    *   NULL if no match was found.
    */
   public static function fromRoute(string $route): ?self {
-    return match($route) {
+    return match ($route) {
       'helfi_etusivu.helsinki_near_you' => self::LandingPage,
       'helfi_etusivu.helsinki_near_you_results' => self::Results,
       'helfi_etusivu.helsinki_near_you_feedback' => self::Feedback,
@@ -111,7 +111,7 @@ enum RouteInformationEnum {
    *   has gray background, FALSE otherwise.
    */
   public function getFirstParagraphBg(): bool {
-    return match($this) {
+    return match ($this) {
       self::Roadworks, self::Events, self::Feedback => TRUE,
       self::Results, self::LandingPage, self::VehicleRemoval => FALSE,
     };

@@ -3,8 +3,8 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.current.field_seasons
     - field.field.paragraph.current.field_current_links
+    - field.field.paragraph.current.field_seasons
     - paragraphs.paragraphs_type.current
   module:
     - link
