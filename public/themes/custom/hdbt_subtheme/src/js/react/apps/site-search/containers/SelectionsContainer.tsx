@@ -39,13 +39,16 @@ const SelectionsContainer = ({ tagRefs }: SelectionsContainerProps) => {
     };
   };
 
+  const showQuery = Boolean(query);
+  const showClearButton = showQuery || committedBundles.length > 0;
+
   return (
     <SelectionsWrapper
       modifierClass='hdbt-search--react__selections--site-search'
-      showClearButton={Boolean(query) || committedBundles.length > 0}
+      showClearButton={showClearButton}
       resetForm={() => clearSelections()}
     >
-      {query && (
+      {showQuery && (
         <FilterButton
           key={`query-${query}`}
           ref={registerTag(QUERY_TAG_KEY)}
