@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CardItem from '@/react/common/Card';
+import { withContentKeys } from '@/react/common/helpers/ContentKeys';
 import Icon from '@/react/common/Icon';
 import DebugBlock from './DebugBlock';
 
@@ -80,9 +81,8 @@ const ResultCard = ({
   const contactPersonLinksList =
     contactPersonNumbers?.length || contactPersonEmail?.length ? (
       <div className='card__person-links'>
-        {contactPersonNumbers?.map((number, index) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: phone numbers are not unique so using the index (list never reorders).
-          <div key={index} className='card__person-link card__person-link--phone'>
+        {withContentKeys(contactPersonNumbers ?? [], (number) => number).map(({ key, item: number }) => (
+          <div key={key} className='card__person-link card__person-link--phone'>
             <a href={`tel:${number}`} data-is-external='true' data-protocol='tel'>
               {number}
               <span className='link__type link__type--tel' />
@@ -122,9 +122,8 @@ const ResultCard = ({
 
   const contactPersonAddressesList = contactPersonAddresses?.length ? (
     <div className='card__persons-addresses'>
-      {contactPersonAddresses?.map((address, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: addresses are not unique so using the index (list never reorders).
-        <div key={index} className='card__person-address'>
+      {withContentKeys(contactPersonAddresses, (address) => address).map(({ key, item: address }) => (
+        <div key={key} className='card__person-address'>
           {address}
         </div>
       ))}
@@ -133,9 +132,8 @@ const ResultCard = ({
 
   const contactPersonOrganisationStructure = contactPersonOrganisation?.length ? (
     <div className='card__person-organisation'>
-      {contactPersonOrganisation?.map((organisation, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: the organisation is not unique so using the index (list never reorders).
-        <span key={index} className='card__person-organisation-item'>
+      {withContentKeys(contactPersonOrganisation, (organisation) => organisation).map(({ key, item: organisation }) => (
+        <span key={key} className='card__person-organisation-item'>
           {organisation}
         </span>
       ))}
