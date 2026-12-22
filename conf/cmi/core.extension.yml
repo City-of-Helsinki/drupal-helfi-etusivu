@@ -114,7 +114,6 @@ module:
   json_field_widget: 0
   jsonapi: 0
   jsonapi_extras: 0
-  jsonapi_resources: 0
   key: 0
   language: 0
   link: 0
