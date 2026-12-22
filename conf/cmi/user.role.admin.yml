@@ -37,6 +37,7 @@ dependencies:
     - helfi_recommendations
     - helfi_search
     - helfi_users
+    - jsonapi_extras
     - locale
     - media
     - menu_link_attributes
@@ -80,6 +81,7 @@ permissions:
   - 'administer blocks'
   - 'administer helfi_search'
   - 'administer helsinki near you settings'
+  - 'administer json api extra configuration'
   - 'administer llms.txt'
   - 'administer menu'
   - 'administer nodes'
