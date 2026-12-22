@@ -167,120 +167,119 @@ const FormContainer = ({ withBundleFilters = false, filtersRef }: FormContainerP
   });
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: We use form with role for now
-    <form
-      aria-label={Drupal.t('Site search', {}, { context: 'Site search section aria-label' })}
-      className='hdbt-search--react__form-container hdbt-search--react__form-container--site-search'
-      role='search'
-      onSubmit={onSubmit}
-      onKeyDown={handleKeyDown}
-    >
-      <div className='hdbt-search--react__input-wrapper' ref={inputWrapperRef}>
-        <Search
-          key={queryResetCount}
-          {...searchInputProps}
-          onChange={handleChange}
-          onSend={handleSend}
-          value={inputValue}
-        />
-      </div>
-      {suggestionsAnchor &&
-        suggestionsOpen &&
-        suggestions &&
-        suggestions.length > 0 &&
-        createPortal(
-          // Clicking blank space in the list (not a suggestion, not the
-          // scrollbar) closes it, so it doesn't stay open over whatever
-          // is behind it.
-          // biome-ignore lint/a11y/useSemanticElements: fieldset doesn't fit a floating suggestions list
-          <ul
-            id={suggestionsId}
-            className='hdbt-search-suggestions'
-            role='group'
-            aria-label={Drupal.t('Search suggestions', {}, { context: 'Site search' })}
-            onMouseDown={(e) => {
-              const target = e.target as HTMLElement;
-              const clickedScrollbar = target === e.currentTarget && e.nativeEvent.offsetX >= target.clientWidth;
-              if (clickedScrollbar) {
-                // Keep the input focused so Search doesn't close on this click.
-                e.preventDefault();
-                return;
-              }
-              if (!target.closest('button')) {
-                setSuggestionsOpen(false);
-              }
-            }}
-          >
-            {suggestions.map(({ id, term }) => (
-              <li key={id} className='hdbt-search-suggestions__option'>
-                <button
-                  type='button'
-                  className='hdbt-search-suggestions__option__button'
-                  onClick={() => selectSuggestion(term)}
-                >
-                  {term}
-                </button>
-              </li>
-            ))}
-          </ul>,
-          suggestionsAnchor,
-        )}
-      {withBundleFilters && (
-        <div
-          className='hdbt-search--react__filters-container hdbt-search--react__filters-container--site-search'
-          ref={filtersRef}
-        >
-          <Accordion
-            border
-            card
-            className='hdbt-search--react__filters hdbt-search--react__filters--site-search'
-            closeButtonClassName={FILTERS_CLOSE_BUTTON_CLASS}
-            heading={Drupal.t('Filter search results', {}, { context: 'Site search' })}
-            headingLevel={2}
-            initiallyOpen={false}
-            language={lang}
-            size={AccordionSize.Small}
-            theme={{
-              '--padding-horizontal': 'var(--spacing-s)',
-              '--header-outline-color-focus': 'var(--color-black-90)',
-            }}
-          >
-            <fieldset className='hdbt-search--react__filters__fieldset'>
-              <legend className='hdbt-search--react__filters__fieldset-legend'>
-                {Drupal.t('Show only', {}, { context: 'Site search' })}
-              </legend>
-              {BUNDLE_OPTIONS.map(({ value, label }) => (
-                <Checkbox
-                  className='hdbt-search--react__filters__checkbox'
-                  key={value}
-                  id={`site-search-bundle-${value}`}
-                  label={label}
-                  checked={stagedBundles.includes(value)}
-                  onChange={(e) => toggleBundle(value, e.target.checked)}
-                  style={defaultCheckboxStyle}
-                />
-              ))}
-            </fieldset>
-            <div className='hdbt-search--react__submit'>
-              <Button className='hdbt-search--react__submit-button' type='submit' variant={ButtonVariant.Primary}>
-                {Drupal.t('Filter search results', {}, { context: 'Site search submit' })}
-              </Button>
-            </div>
-          </Accordion>
-          <p className='hdbt-search--react__site-search-disclaimer'>
-            {Drupal.t('The search uses artificial intelligence.', {}, { context: 'Site search' })}
-            {aiRegisterUrl && (
-              <>
-                &nbsp;
-                <a href={aiRegisterUrl}>
-                  {Drupal.t('Read about the use of AI in search.', {}, { context: 'Site search' })}
-                </a>
-              </>
-            )}
-          </p>
+    <search aria-label={Drupal.t('Site search', {}, { context: 'Site search section aria-label' })}>
+      <form
+        className='hdbt-search--react__form-container hdbt-search--react__form-container--site-search'
+        onSubmit={onSubmit}
+        onKeyDown={handleKeyDown}
+      >
+        <div className='hdbt-search--react__input-wrapper' ref={inputWrapperRef}>
+          <Search
+            key={queryResetCount}
+            {...searchInputProps}
+            onChange={handleChange}
+            onSend={handleSend}
+            value={inputValue}
+          />
         </div>
-      )}
-    </form>
+        {suggestionsAnchor &&
+          suggestionsOpen &&
+          suggestions &&
+          suggestions.length > 0 &&
+          createPortal(
+            // Clicking blank space in the list (not a suggestion, not the
+            // scrollbar) closes it, so it doesn't stay open over whatever
+            // is behind it.
+            // biome-ignore lint/a11y/useSemanticElements: fieldset doesn't fit a floating suggestions list
+            <ul
+              id={suggestionsId}
+              className='hdbt-search-suggestions'
+              role='group'
+              aria-label={Drupal.t('Search suggestions', {}, { context: 'Site search' })}
+              onMouseDown={(e) => {
+                const target = e.target as HTMLElement;
+                const clickedScrollbar = target === e.currentTarget && e.nativeEvent.offsetX >= target.clientWidth;
+                if (clickedScrollbar) {
+                  // Keep the input focused so Search doesn't close on this click.
+                  e.preventDefault();
+                  return;
+                }
+                if (!target.closest('button')) {
+                  setSuggestionsOpen(false);
+                }
+              }}
+            >
+              {suggestions.map(({ id, term }) => (
+                <li key={id} className='hdbt-search-suggestions__option'>
+                  <button
+                    type='button'
+                    className='hdbt-search-suggestions__option__button'
+                    onClick={() => selectSuggestion(term)}
+                  >
+                    {term}
+                  </button>
+                </li>
+              ))}
+            </ul>,
+            suggestionsAnchor,
+          )}
+        {withBundleFilters && (
+          <div
+            className='hdbt-search--react__filters-container hdbt-search--react__filters-container--site-search'
+            ref={filtersRef}
+          >
+            <Accordion
+              border
+              card
+              className='hdbt-search--react__filters hdbt-search--react__filters--site-search'
+              closeButtonClassName={FILTERS_CLOSE_BUTTON_CLASS}
+              heading={Drupal.t('Filter search results', {}, { context: 'Site search' })}
+              headingLevel={2}
+              initiallyOpen={false}
+              language={lang}
+              size={AccordionSize.Small}
+              theme={{
+                '--padding-horizontal': 'var(--spacing-s)',
+                '--header-outline-color-focus': 'var(--color-black-90)',
+              }}
+            >
+              <fieldset className='hdbt-search--react__filters__fieldset'>
+                <legend className='hdbt-search--react__filters__fieldset-legend'>
+                  {Drupal.t('Show only', {}, { context: 'Site search' })}
+                </legend>
+                {BUNDLE_OPTIONS.map(({ value, label }) => (
+                  <Checkbox
+                    className='hdbt-search--react__filters__checkbox'
+                    key={value}
+                    id={`site-search-bundle-${value}`}
+                    label={label}
+                    checked={stagedBundles.includes(value)}
+                    onChange={(e) => toggleBundle(value, e.target.checked)}
+                    style={defaultCheckboxStyle}
+                  />
+                ))}
+              </fieldset>
+              <div className='hdbt-search--react__submit'>
+                <Button className='hdbt-search--react__submit-button' type='submit' variant={ButtonVariant.Primary}>
+                  {Drupal.t('Filter search results', {}, { context: 'Site search submit' })}
+                </Button>
+              </div>
+            </Accordion>
+            <p className='hdbt-search--react__site-search-disclaimer'>
+              {Drupal.t('The search uses artificial intelligence.', {}, { context: 'Site search' })}
+              {aiRegisterUrl && (
+                <>
+                  &nbsp;
+                  <a href={aiRegisterUrl}>
+                    {Drupal.t('Read about the use of AI in search.', {}, { context: 'Site search' })}
+                  </a>
+                </>
+              )}
+            </p>
+          </div>
+        )}
+      </form>
+    </search>
   );
 };
 
