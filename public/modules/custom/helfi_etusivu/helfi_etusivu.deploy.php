@@ -106,3 +106,65 @@ function helfi_etusivu_deploy_0001_news_neighbourhoods() : void {
   }
 
 }
+
+/**
+ * UHF-13470: Remove orphaned helfi_search documents.
+ */
+function helfi_etusivu_deploy_0002_remove_orphaned_embeddings(): string {
+  $database = \Drupal::database();
+  $entityTypeManager = \Drupal::entityTypeManager();
+  $deleted = 0;
+
+  foreach (['helfi_search_chunk', 'helfi_search_document'] as $table) {
+    if (!$database->schema()->tableExists($table)) {
+      continue;
+    }
+
+    $entityTypes = $database->select($table, 't')
+      ->distinct()
+      ->fields('t', ['entity_type'])
+      ->execute()
+      ->fetchCol();
+
+    foreach ($entityTypes as $entityTypeId) {
+      $definition = $entityTypeManager->getDefinition($entityTypeId, FALSE);
+
+      if (!$definition) {
+        $deleted += $database->delete($table)
+          ->condition('entity_type', $entityTypeId)
+          ->execute();
+        continue;
+      }
+
+      $dataTable = $definition->getDataTable() ?: $definition->getBaseTable();
+      $idKey = $definition->getKey('id');
+      $langcodeKey = $definition->getKey('langcode');
+
+      // Find rows whose entity translation does not exist.
+      $query = $database->select($table, 't')
+        ->distinct()
+        ->fields('t', ['entity_id', 'langcode'])
+        ->condition('t.entity_type', $entityTypeId);
+      $query->leftJoin($dataTable, 'e', "[e].[$idKey] = [t].[entity_id] AND [e].[$langcodeKey] = [t].[langcode]");
+      $query->isNull("e.$idKey");
+      $orphans = $query->execute()->fetchAll();
+
+      foreach (array_chunk($orphans, 500) as $batch) {
+        $keys = $database->condition('OR');
+
+        foreach ($batch as $orphan) {
+          $keys->condition($database->condition('AND')
+            ->condition('entity_id', $orphan->entity_id)
+            ->condition('langcode', $orphan->langcode));
+        }
+
+        $deleted += $database->delete($table)
+          ->condition('entity_type', $entityTypeId)
+          ->condition($keys)
+          ->execute();
+      }
+    }
+  }
+
+  return sprintf('Removed %d orphaned helfi_search rows.', $deleted);
+}
