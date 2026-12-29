@@ -115,7 +115,9 @@ const FormContainer = ({ withBundleFilters = false, filtersRef }: FormContainerP
   }, [listVisible]);
 
   // Reflect open/closed state and the highlighted option to assistive tech.
-  useEffect(() => {
+  // A layout effect, so aria-activedescendant changes in the same frame as the
+  // highlight.
+  useLayoutEffect(() => {
     const input = inputElRef.current;
     if (!input) return;
 
@@ -262,7 +264,8 @@ const FormContainer = ({ withBundleFilters = false, filtersRef }: FormContainerP
                   // Not in the tab order: the input keeps focus and points
                   // at the highlighted option with aria-activedescendant.
                   tabIndex={-1}
-                  aria-selected={index === activeIndex}
+                  // Nothing is selected until Enter or a click.
+                  aria-selected='false'
                   className={`hdbt-search-suggestions__option${index === activeIndex ? ' hdbt-search-suggestions__option--active' : ''}`}
                   onClick={() => selectSuggestion(term)}
                 >

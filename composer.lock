@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "756d8d741eec7ec194cbbb56025974e4",
+    "content-hash": "f55cdcfdceeac8f09cb155dcb48d14dc",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -4583,16 +4583,16 @@
         },
         {
             "name": "drupal/hdbt",
-            "version": "6.24.10",
+            "version": "dev-UHF-13787",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-hdbt.git",
-                "reference": "e89bdd9ad1374002ca374fb6f49df2b3c9ccbb61"
+                "reference": "5eba6bb91a430b28f67ceb0bef5cb20d56935814"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt/zipball/e89bdd9ad1374002ca374fb6f49df2b3c9ccbb61",
-                "reference": "e89bdd9ad1374002ca374fb6f49df2b3c9ccbb61",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt/zipball/5eba6bb91a430b28f67ceb0bef5cb20d56935814",
+                "reference": "5eba6bb91a430b28f67ceb0bef5cb20d56935814",
                 "shasum": ""
             },
             "require": {
@@ -4611,11 +4611,11 @@
                 "Drupal"
             ],
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-hdbt/tree/6.24.10",
+                "source": "https://github.com/City-of-Helsinki/drupal-hdbt/tree/UHF-13787",
                 "issues": "https://github.com/City-of-Helsinki/drupal-hdbt/issues"
             },
-            "time": "2026-12-23T12:05:54+00:00",
-            "published-time": "2026-12-23T12:16:04+00:00"
+            "time": "2026-12-28T12:59:06+00:00",
+            "published-time": "2026-12-28T12:59:55+00:00"
         },
         {
             "name": "drupal/hdbt_admin",
@@ -23871,6 +23871,7 @@
     "aliases": [],
     "minimum-stability": "alpha",
     "stability-flags": {
+        "drupal/hdbt": 20,
         "drupal/helfi_drupal_tools": 20,
         "drupal/json_field": 5,
         "drupal/openapi_ui_redoc": 5,
