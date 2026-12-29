@@ -4588,16 +4588,16 @@
         },
         {
             "name": "drupal/hdbt",
-            "version": "6.24.11",
+            "version": "6.24.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-hdbt.git",
-                "reference": "d6553903dbc68bc9e68b2e1446d255975bea8a89"
+                "reference": "cd5b24fca88dd10be4e061058ecc2b28184e0bb1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt/zipball/d6553903dbc68bc9e68b2e1446d255975bea8a89",
-                "reference": "d6553903dbc68bc9e68b2e1446d255975bea8a89",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-hdbt/zipball/cd5b24fca88dd10be4e061058ecc2b28184e0bb1",
+                "reference": "cd5b24fca88dd10be4e061058ecc2b28184e0bb1",
                 "shasum": ""
             },
             "require": {
@@ -4616,11 +4616,11 @@
                 "Drupal"
             ],
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-hdbt/tree/6.24.11",
+                "source": "https://github.com/City-of-Helsinki/drupal-hdbt/tree/6.24.13",
                 "issues": "https://github.com/City-of-Helsinki/drupal-hdbt/issues"
             },
-            "time": "2026-12-29T07:05:20+00:00",
-            "published-time": "2026-12-29T07:07:38+00:00"
+            "time": "2026-12-29T10:50:06+00:00",
+            "published-time": "2026-12-29T10:58:02+00:00"
         },
         {
             "name": "drupal/hdbt_admin",
@@ -9632,16 +9632,16 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.5",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102"
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/9bef884e12278a7b89b64adbfb9379c021d3c102",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
                 "shasum": ""
             },
             "require": {
@@ -9687,7 +9687,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.5"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
             },
             "funding": [
                 {
@@ -9695,8 +9695,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T16:52:20+00:00",
-            "published-time": "2026-11-22T22:05:57+00:00"
+            "time": "2026-12-28T15:37:14+00:00",
+            "published-time": "2026-12-28T15:38:22+00:00"
         },
         {
             "name": "elastic/transport",
@@ -10997,16 +10997,16 @@
         },
         {
             "name": "league/html-to-markdown",
-            "version": "5.2.7",
+            "version": "5.2.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/html-to-markdown.git",
-                "reference": "447070ed7dbd13349f13288a859ac634b4304f4e"
+                "reference": "41e24cb40841a5c432b78537120e83be6952b366"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/html-to-markdown/zipball/447070ed7dbd13349f13288a859ac634b4304f4e",
-                "reference": "447070ed7dbd13349f13288a859ac634b4304f4e",
+                "url": "https://api.github.com/repos/thephpleague/html-to-markdown/zipball/41e24cb40841a5c432b78537120e83be6952b366",
+                "reference": "41e24cb40841a5c432b78537120e83be6952b366",
                 "shasum": ""
             },
             "require": {
@@ -11063,7 +11063,7 @@
             ],
             "support": {
                 "issues": "https://github.com/thephpleague/html-to-markdown/issues",
-                "source": "https://github.com/thephpleague/html-to-markdown/tree/5.2.7"
+                "source": "https://github.com/thephpleague/html-to-markdown/tree/5.2.8"
             },
             "funding": [
                 {
@@ -11079,8 +11079,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-22T02:39:05+00:00",
-            "published-time": "2026-12-22T02:41:03+00:00"
+            "time": "2026-12-28T03:32:28+00:00",
+            "published-time": "2026-12-28T11:10:25+00:00"
         },
         {
             "name": "league/uri",
@@ -11397,16 +11397,16 @@
         },
         {
             "name": "masterminds/html5",
-            "version": "2.13.0",
+            "version": "2.15.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/a0d4fa584963d60c6abef6606e1f11ad91df07fd",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/22508b6c6e2c2755476053289eb98a7241717519",
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519",
                 "shasum": ""
             },
             "require": {
@@ -11459,10 +11459,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.13.0"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.15.1"
             },
-            "time": "2026-12-08T21:56:46+00:00",
-            "published-time": "2026-12-08T21:57:45+00:00"
+            "time": "2026-12-28T19:30:37+00:00",
+            "published-time": "2026-12-28T19:32:46+00:00"
         },
         {
             "name": "mck89/peast",
@@ -13245,16 +13245,16 @@
         },
         {
             "name": "phrity/websocket",
-            "version": "3.8.2",
+            "version": "3.8.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sirn-se/websocket-php.git",
-                "reference": "14eb797645d44464699e7e31bcf6bc3d92136348"
+                "reference": "b222c6cdf1f747df1e223ca8a0730dfd8310d5e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sirn-se/websocket-php/zipball/14eb797645d44464699e7e31bcf6bc3d92136348",
-                "reference": "14eb797645d44464699e7e31bcf6bc3d92136348",
+                "url": "https://api.github.com/repos/sirn-se/websocket-php/zipball/b222c6cdf1f747df1e223ca8a0730dfd8310d5e7",
+                "reference": "b222c6cdf1f747df1e223ca8a0730dfd8310d5e7",
                 "shasum": ""
             },
             "require": {
@@ -13306,10 +13306,10 @@
             ],
             "support": {
                 "issues": "https://github.com/sirn-se/websocket-php/issues",
-                "source": "https://github.com/sirn-se/websocket-php/tree/3.8.2"
+                "source": "https://github.com/sirn-se/websocket-php/tree/3.8.3"
             },
-            "time": "2026-12-18T19:15:44+00:00",
-            "published-time": "2026-12-18T19:17:10+00:00"
+            "time": "2026-12-26T14:19:23+00:00",
+            "published-time": "2026-12-26T14:20:37+00:00"
         },
         {
             "name": "proj4php/proj4php",
