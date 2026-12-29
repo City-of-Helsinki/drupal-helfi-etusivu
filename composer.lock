@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "756d8d741eec7ec194cbbb56025974e4",
+    "content-hash": "f55cdcfdceeac8f09cb155dcb48d14dc",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -23882,6 +23882,7 @@
     "aliases": [],
     "minimum-stability": "alpha",
     "stability-flags": {
+        "drupal/hdbt": 20,
         "drupal/helfi_drupal_tools": 20,
         "drupal/json_field": 5,
         "drupal/openapi_ui_redoc": 5,
