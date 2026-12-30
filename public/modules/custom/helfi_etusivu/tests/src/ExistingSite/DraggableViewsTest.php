@@ -50,7 +50,7 @@ class DraggableViewsTest extends ExistingSiteTestBase {
       }
       $weight++;
     }
-    
+
     $this->drupalLogin($this->createUser(admin: TRUE));
   }
 
@@ -125,6 +125,15 @@ class DraggableViewsTest extends ExistingSiteTestBase {
     ]));
   }
 
+  /**
+   * Create the news node and translation.
+   *
+   * @param string $title
+   *   The title
+   *
+   * @return NodeInterface
+   *   The node.
+   */
   private function createNews(string $title): NodeInterface {
     $node = $this->createNode([
       'type' => 'news_item',
