@@ -132,9 +132,9 @@ class DraggableViewsTest extends ExistingSiteTestBase {
    * Create the news node and translation.
    *
    * @param string $title
-   *   The title
+   *   The title.
    *
-   * @return NodeInterface
+   * @return \Drupal\node\NodeInterface
    *   The node.
    */
   private function createNews(string $title): NodeInterface {
@@ -160,7 +160,7 @@ class DraggableViewsTest extends ExistingSiteTestBase {
    * @param string $title
    *   The title of the item.
    * @param int $weight
-   *   The weight
+   *   The weight.
    */
   private function setRowWeight(string $title, int $weight): void {
     $row = $this->assertSession()->elementExists('xpath', sprintf(
