@@ -50,12 +50,7 @@ class DraggableViewsTest extends ExistingSiteTestBase {
       }
       $weight++;
     }
-    /*
-    $this->drupalLogin($this->createUser([
-      'create news_item content',
-      'access draggableviews',
-    ]));
-    */
+    
     $this->drupalLogin($this->createUser(admin: TRUE));
   }
 
