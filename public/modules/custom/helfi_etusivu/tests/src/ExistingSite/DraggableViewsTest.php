@@ -54,6 +54,9 @@ class DraggableViewsTest extends ExistingSiteTestBase {
     $this->drupalLogin($this->createUser(admin: TRUE));
   }
 
+  /**
+   * {@inheritDoc}
+   */
   public function teardown(): void {
     \Drupal::database()->delete('draggableviews_structure')
       ->condition('view_name', 'ordered_news_list')
