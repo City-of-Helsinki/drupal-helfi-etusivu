@@ -144,7 +144,7 @@ const ResultsContainer = ({ bundle, selectionFocusRefs }: ResultsContainerProps)
     return url.toString();
   };
 
-  const updatePage = (e: SyntheticEvent<HTMLButtonElement>, newPage: number) => {
+  const updatePage = (e: SyntheticEvent, newPage: number) => {
     e.preventDefault();
     setPage(newPage);
     onPageChange();
