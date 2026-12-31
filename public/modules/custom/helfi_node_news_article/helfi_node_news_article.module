@@ -86,7 +86,7 @@ function helfi_node_news_article_entity_bundle_info_alter(array &$bundles): void
  * Implements hook_themes_installed().
  */
 function helfi_node_news_article_themes_installed($theme_list) {
-  /** @var Drupal\helfi_platform_config\Helper\BlockInstaller $block_installer */
+  /** @var \Drupal\helfi_platform_config\Helper\BlockInstaller $block_installer */
   $block_installer = Drupal::service('helfi_platform_config.helper.block_installer');
 
   foreach ($theme_list as $theme) {

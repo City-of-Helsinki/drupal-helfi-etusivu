@@ -15,6 +15,8 @@ use Drupal\helfi_etusivu\HelsinkiNearYou\ParkingZone\LazyBuilder;
 use Drupal\helfi_etusivu\HelsinkiNearYou\ParkingZone\ResidentParkingPrice;
 use Drupal\Tests\helfi_api_base\Kernel\KernelTestBase;
 use Drupal\Tests\helfi_api_base\Traits\ApiTestTrait;
+use Drupal\Tests\helfi_api_base\Traits\TestLoggerTrait;
+use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Request;
@@ -34,6 +36,7 @@ use Psr\Http\Message\ResponseInterface;
 class LazyBuilderTest extends KernelTestBase {
 
   use ApiTestTrait;
+  use TestLoggerTrait;
 
   /**
    * {@inheritdoc}
@@ -42,6 +45,14 @@ class LazyBuilderTest extends KernelTestBase {
     'helfi_etusivu',
     'system',
   ];
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    parent::setUp();
+    $this->setUpMockLogger();
+  }
 
   /**
    * Creates a Servicemap response with a resident parking zone division.
@@ -105,7 +116,7 @@ class LazyBuilderTest extends KernelTestBase {
       'J' => ['price' => 60, 'electric_price' => 45],
     ]);
 
-    $sut = new LazyBuilder($service, $prices, $this->container->get('logger.channel.helfi_etusivu'));
+    $sut = new LazyBuilder($service, $prices);
 
     return $sut->build(new Address(
       StreetName::createFromArray(['fi' => 'Kolmas linja 10']),
@@ -203,10 +214,17 @@ class LazyBuilderTest extends KernelTestBase {
       $this->assertEquals(['#theme' => 'helsinki_near_you_parking_zone'], $build['#content']);
     }
 
-    // A failed lookup is shown as an error.
-    $build = $this->build(new ConnectException('Timeout', new Request('GET', 'https://example.com')));
-    $this->assertTrue($build['#has_error']);
-    $this->assertArrayNotHasKey('#content', $build);
+    // A failed lookup is shown as an error, but not logged.
+    $request = new Request('GET', 'https://example.com');
+    $failures = [
+      'connection error' => new ConnectException('Timeout', $request),
+      'client error' => new ClientException('Bad request', $request, new Response(400)),
+    ];
+    foreach ($failures as $case => $failure) {
+      $build = $this->build($failure);
+      $this->assertTrue($build['#has_error'], $case);
+      $this->assertArrayNotHasKey('#content', $build, $case);
+    }
   }
 
 }

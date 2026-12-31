@@ -170,7 +170,9 @@ final class NewsRssResource extends ResourceBase {
       if (count($queryValue) > 100) {
         throw new BadRequestException('Too many filters.');
       }
-      if (array_any($queryValue, fn (mixed $value) => !is_scalar($value))) {
+      // Filter fields are indexed as integer term IDs. Elasticsearch fails
+      // with a 400 error if any other value is used in the terms query.
+      if (array_any($queryValue, fn (mixed $value) => filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]) === FALSE)) {
         throw new BadRequestException('Invalid filter.');
       }
       $query['bool']['must'][] = [

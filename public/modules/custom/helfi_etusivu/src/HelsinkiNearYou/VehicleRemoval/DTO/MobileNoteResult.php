@@ -16,7 +16,7 @@ final readonly class MobileNoteResult {
    *   Parking zone name.
    * @param array<string>|null $postalCodes
    *   All postal codes.
-   * @param array<Item> $results
+   * @param array<\Drupal\helfi_etusivu\HelsinkiNearYou\VehicleRemoval\DTO\Item> $results
    *   An array of mobile note items.
    */
   public function __construct(

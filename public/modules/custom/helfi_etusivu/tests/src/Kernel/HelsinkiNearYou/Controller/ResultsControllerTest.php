@@ -22,7 +22,6 @@ use Drupal\Tests\helfi_platform_config\Traits\ElasticKernelTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\MockObject\MockObject;
-use Psr\Log\NullLogger;
 use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -85,7 +84,6 @@ class ResultsControllerTest extends KernelTestBase {
       $this->roadworkDataService,
       $this->container->get(LanguageManagerInterface::class),
       $this->container->get(EnvironmentResolverInterface::class),
-      new NullLogger(),
     );
 
     // Nearby neighbourhoods are fetched from the news Elasticsearch index.
